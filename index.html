@@ -226,7 +226,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* One photograph is followed through the seven stages of the work, down a single line.
+/* One envelope of photographs is followed through the seven stages of the work, down a single line.
    Colours are the Family Archive viewer's own: cream paper, the scanner bed's grey-blue, blue-black ink, ballpoint blue for the line and for what can be pressed.
    The window is the bed. The page is one sheet of paper lying on it, and each scan shows through a window cut in the sheet, down to the same bed. */
 :root {
@@ -286,8 +286,9 @@ h3 { font: 600 17px/1.4 var(--sans); }
 /* ---- opening ---- */
 .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding: 72px 0 104px; }
 .hero h1 + p { margin-top: 24px; font-size: 19px; max-width: 29rem; }
-.hero .print { padding: 30px 30px 18px; }
-.hero .print figcaption { margin-top: 16px; }
+.plate { padding: 30px 30px 22px; }
+.plate figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-top: 16px; font-size: 13px; color: var(--soft); }
+.plate .written { flex-basis: 100%; font-size: 17px; color: var(--ink); }
 .hero .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 30px; font-size: 16px; }
 
 /* ---- the line: seven stages, each with what it produced for this one print ---- */
@@ -306,6 +307,10 @@ h3 { font: 600 17px/1.4 var(--sans); }
 .out dd .note { display: block; margin-top: 3px; }
 .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: end; padding: 26px 26px 18px; }
 .sides figcaption { font: 400 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--soft); margin-top: 10px; }
+.strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; align-items: center; padding: 18px; margin-bottom: 22px; }   /* the envelope, laid out */
+.item { display: grid; grid-template-columns: 250px 1fr; gap: 0 28px; align-items: start; }                                    /* one print beside its record */
+.item .print { padding: 14px 14px 12px; }
+.item .print figcaption { margin-top: 10px; gap: 4px 12px; }
 .shot { border: 1px solid var(--rule); width: 100%; }
 picture + figcaption { margin-top: 12px; max-width: 44rem; }
 
@@ -340,7 +345,9 @@ footer a { color: inherit; }
 @media (max-width: 900px) {
   .wrap { padding: 0 22px; }
   main > .wrap { margin: 12px 10px 24px; padding: 0 16px 4px; }
-  .hero .print { padding: 16px 16px 12px; }
+  .plate { padding: 16px 16px 14px; }
+  .strip { gap: 8px; padding: 12px; margin-bottom: 16px; }
+  .item { grid-template-columns: 1fr; gap: 16px; }
   .sides { padding: 14px 14px 12px; gap: 14px; }
   .bar nav { display: none; }
   .bar .press { margin-left: auto; }
@@ -388,64 +395,86 @@ footer a { color: inherit; }
 <main id="top">
 <div class="wrap">
 
-<!-- ============ OPENING: the heading, and the one print the page follows ============ -->
+<!-- ============ OPENING: the heading, and a print from the envelope the page follows ============ -->
 <section class="hero">
   <div>
     <h1>Archival services for family collections</h1>
-    <p>Verso Family Archives surveys, digitizes, catalogues, researches and preserves family collections of photographs, letters and papers. Based in Victoria, working throughout British Columbia. Below, one photograph is followed through the sequence.</p>
+    <p>Verso Family Archives surveys, digitizes, catalogues, researches and preserves family collections of photographs, letters and papers. Based in Victoria, working throughout British Columbia. Below, one envelope of photographs is followed through the sequence.</p>
     <div class="acts">
       <a class="press full" href="#visit">Book a collection survey</a>
       <a href="mailto:info@versoarchives.ca?subject=A%20sample%20archive">Samples upon request.</a>
     </div>
   </div>
-  <figure class="print well" data-front="img/V-CAMPS-011.jpg" data-back="img/V-CAMPS-011-back.jpg">
-    <div class="stage"><img src="img/V-CAMPS-011.jpg" width="1500" height="1004" fetchpriority="high" alt="Pack horses being loaded in a forest clearing. A print with a worn cream border, about the 1920s."></div>
+  <figure class="plate well">
+    <img src="img/V-CAMPS-023.jpg" width="1600" height="1013" fetchpriority="high" alt="A very large deck of logs at a landing, with standing forest behind. A print with a cream border, about the 1920s.">
     <figcaption>
-      <button class="turn" type="button" aria-pressed="false">Turn over</button>
-      <span class="id">V-CAMPS-011</span>
-      <span>Photograph, 5.5 by 3.6 inches, from an envelope of camp prints.</span>
+      <span class="id">V-CAMPS-023</span>
+      <span>Photograph, about the 1920s. Inscribed on the verso:</span>
+      <span class="written">looking North from Camp. landing of the Brunswick Lumber Co. logs about three an[d] one half million feet</span>
     </figcaption>
   </figure>
 </section>
 
-<!-- ============ THE SEQUENCE: seven stages, in order, each showing what it produced for this print ============ -->
+<!-- ============ THE SEQUENCE: seven stages, in order, each showing what it produced for a print from the envelope ============ -->
 <ol class="rail" id="work">
 
   <li class="stop">
-    <div class="say"><h2>Survey</h2><p>The collection is examined in the family's home. A written scope and a fixed quote follow.</p></div>
-    <div class="out"><dl>
-      <dt>Found</dt><dd>An envelope of 27 camp prints, several captioned in ink on the verso.</dd>
-      <dt>Proposed</dt><dd>Digitization of both sides, a catalogue record for each print, and research into the places named.</dd>
-    </dl></div>
+    <div class="say"><h2>Survey</h2><p>The collection is examined in the family's home. A written scope and a fixed quote follow. The family names one representative, who works with Verso throughout.</p></div>
+    <div class="out">
+      <div class="strip well">
+        <img src="img/s/V-CAMPS-023.jpg" width="900" height="570" loading="lazy" decoding="async" alt="A deck of logs at a landing.">
+        <img src="img/s/V-CAMPS-017.jpg" width="900" height="601" loading="lazy" decoding="async" alt="Pack horses crossing a snowfield above a stream.">
+        <img src="img/s/V-CAMPS-019.jpg" width="900" height="597" loading="lazy" decoding="async" alt="A postcard view of Nelson, B.C.">
+        <img src="img/s/V-CAMPS-012.jpg" width="900" height="589" loading="lazy" decoding="async" alt="A tent camp under snow.">
+        <img src="img/s/V-CAMPS-011.jpg" width="900" height="603" loading="lazy" decoding="async" alt="Pack horses being loaded in a clearing.">
+      </div>
+      <dl>
+        <dt>Found</dt><dd>An envelope of 27 camp prints, several captioned in ink on the verso.</dd>
+        <dt>Proposed</dt><dd>Digitization of both sides, a catalogue record for each print, and research into the places named.</dd>
+      </dl>
+    </div>
   </li>
 
   <li class="stop">
     <div class="say"><h2>Digitization</h2><p>Both sides of each item, in the Victoria studio. The master file is preserved unaltered. The originals are collected and returned in person.</p></div>
     <div class="out"><div class="sides well">
-      <figure><img src="img/V-CAMPS-011.jpg" width="1500" height="1004" loading="lazy" decoding="async" alt="The front of the print: pack horses in a forest clearing."><figcaption>Recto</figcaption></figure>
-      <figure><img src="img/V-CAMPS-011-back.jpg" width="1500" height="1019" loading="lazy" decoding="async" alt="The back of the print, captioned in ink: Packing up, preparatory to moving camp, Bluebell."><figcaption>Verso</figcaption></figure>
+      <figure><img src="img/s/V-CAMPS-017.jpg" width="900" height="601" loading="lazy" decoding="async" alt="The front of a print: a string of pack horses crossing a snowfield above a rocky stream."><figcaption>Recto</figcaption></figure>
+      <figure><img src="img/s/V-CAMPS-017-back.jpg" width="900" height="599" loading="lazy" decoding="async" alt="The back of the same print, captioned in ink: Scene in July, Ptarmigan Creek."><figcaption>Verso</figcaption></figure>
     </div></div>
   </li>
 
   <li class="stop">
     <div class="say"><h2>Cataloguing</h2><p>A record for every item. What is inscribed on the item, what is established from a source, and what is attributed are kept separate.</p></div>
-    <div class="out"><dl>
-      <dt>Inscription, verso</dt><dd><span class="written">Packing up - preparatory to moving camp - Bluebell</span></dd>
-      <dt>Description</dt><dd>Pack horses being loaded in a forest clearing.<span class="note">Drafted by machine, checked by a person.</span></dd>
-      <dt>Date</dt><dd>About the 1920s.<span class="note">Attributed. The print itself carries no date.</span></dd>
-    </dl></div>
+    <div class="out item">
+      <figure class="print well" data-front="img/s/V-CAMPS-019.jpg" data-back="img/s/V-CAMPS-019-back.jpg">
+        <div class="stage"><img src="img/s/V-CAMPS-019.jpg" width="900" height="597" loading="lazy" decoding="async" alt="A real-photo postcard of Nelson, B.C., and its arm of Kootenay Lake, seen from above."></div>
+        <figcaption><button class="turn" type="button" aria-pressed="false">Turn over</button><span class="id">V-CAMPS-019</span></figcaption>
+      </figure>
+      <dl>
+        <dt>Printed, recto</dt><dd>NELSON, B.C.</dd>
+        <dt>Description</dt><dd>A commercial view card: the town of Nelson and its lake arm from above.<span class="note">Drafted by machine, checked by a person.</span></dd>
+        <dt>Date</dt><dd>About 1926 or later.<span class="note">Attributed from the stamp box printed on the verso.</span></dd>
+      </dl>
+    </div>
   </li>
 
   <li class="stop">
     <div class="say"><h2>Research</h2><p>Questions raised by the item are pursued in the public record. Each finding is cited to its source, and open questions are recorded as open.</p></div>
-    <div class="out"><dl>
-      <dt>Finding</dt><dd>The Bluebell is a lead, zinc and silver mine at Riondel on Kootenay Lake, worked from the 1890s to 1929. The envelope of camp prints is the Kootenays.</dd>
-      <dt>Open question</dt><dd>Who is shown. Referred to the family.</dd>
-    </dl></div>
+    <div class="out item">
+      <figure class="print well" data-front="img/s/V-CAMPS-011.jpg" data-back="img/s/V-CAMPS-011-back.jpg">
+        <div class="stage"><img src="img/s/V-CAMPS-011.jpg" width="900" height="603" loading="lazy" decoding="async" alt="Pack horses being loaded in a forest clearing, about the 1920s."></div>
+        <figcaption><button class="turn" type="button" aria-pressed="false">Turn over</button><span class="id">V-CAMPS-011</span></figcaption>
+      </figure>
+      <dl>
+        <dt>Inscription, verso</dt><dd><span class="written">Packing up - preparatory to moving camp - Bluebell</span></dd>
+        <dt>Finding</dt><dd>The Bluebell is a lead, zinc and silver mine at Riondel on Kootenay Lake, worked from the 1890s to 1929. The envelope of camp prints is the Kootenays.</dd>
+        <dt>Open question</dt><dd>The Brunswick Lumber Co., named on the print at the top of this page, has yet to be located in the sources consulted.</dd>
+      </dl>
+    </div>
   </li>
 
   <li class="stop wide">
-    <div class="say"><h2>Family review</h2><p>Relatives examine each item on a private working site and supply names, dates and places. A designated family member approves the record.</p></div>
+    <div class="say"><h2>Family review</h2><p>Relatives examine each item on a private working site and supply names, dates and places. The family's representative consolidates the contributions and approves the record.</p></div>
     <figure class="out">
       <picture>
         <source media="(max-width: 600px)" srcset="img/ui-review-camps-011-record.jpg" width="447" height="649">
@@ -553,7 +582,7 @@ footer a { color: inherit; }
     <span>Victoria, British Columbia.</span>
     <a href="mailto:info@versoarchives.ca">info@versoarchives.ca</a>
     <a href="privacy.html">Privacy</a>
-    <span>The photograph on this page is drawn from one family's private archive, with permission. The archive itself is private.</span>
+    <span>The photographs on this page are drawn from one family's private archive, with permission. The archive itself is private.</span>
     <a href="mailto:info@versoarchives.ca?subject=A%20sample%20archive">Samples upon request</a>
   </div>
 </footer>
