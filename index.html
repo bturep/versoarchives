@@ -227,7 +227,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* One photograph is followed through the seven stages of the work, down a single line.
-   Colours are the Family Archive viewer's own: cream paper, the scanner bed's grey-blue under what the work produced, blue-black ink, ballpoint blue for the line and for what can be pressed. */
+   Colours are the Family Archive viewer's own: cream paper, the scanner bed's grey-blue, blue-black ink, ballpoint blue for the line and for what can be pressed.
+   The window is the bed. The page is one sheet of paper lying on it, and each scan shows through a window cut in the sheet, down to the same bed. */
 :root {
   --paper: #fbfaf5;
   --bed: #f0f4f6;
@@ -241,7 +242,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--bed); color: var(--ink); font: 400 17px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: var(--pen); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -249,6 +250,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 h1, h2, h3, p, ol, ul, figure, dl, dd { margin: 0; }
 ol, ul { padding: 0; list-style: none; }
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 40px; }
+main > .wrap { max-width: 1220px; margin: 36px auto 44px; padding: 0 60px 8px; background: var(--paper);
+               box-shadow: 0 1px 2px rgba(27, 35, 64, .10), 0 14px 44px rgba(27, 35, 64, .09); }                     /* the sheet */
+.well { background: var(--bed); box-shadow: inset 0 2px 7px rgba(27, 35, 64, .13), inset 0 0 0 1px rgba(27, 35, 64, .09); }   /* a window through it */
 
 /* ---- top bar ---- */
 .bar { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--rule); }
@@ -282,6 +286,8 @@ h3 { font: 600 17px/1.4 var(--sans); }
 /* ---- opening ---- */
 .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding: 72px 0 104px; }
 .hero h1 + p { margin-top: 24px; font-size: 19px; max-width: 29rem; }
+.hero .print { padding: 30px 30px 18px; }
+.hero .print figcaption { margin-top: 16px; }
 .hero .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 30px; font-size: 16px; }
 
 /* ---- the line: seven stages, each with what it produced for this one print ---- */
@@ -292,13 +298,13 @@ h3 { font: 600 17px/1.4 var(--sans); }
 .stop:last-child::after { display: none; }
 .stop h2 { font-size: 26px; letter-spacing: -.015em; margin: 3px 0 8px; }
 .stop .say p { font-size: 16px; color: var(--soft); }
-.out { background: var(--bed); border: 1px solid var(--rule); padding: 24px 26px; min-width: 0; }
-.out.bare { background: none; border: 0; padding: 0; }
+.out { min-width: 0; }
 .stop.wide .out { grid-column: 2 / -1; margin-top: 26px; }
-.out dl { display: grid; grid-template-columns: 8.5rem 1fr; gap: 12px 20px; font-size: 16px; }
-.out dt { font-size: 13px; color: var(--soft); padding-top: 3px; }
+.out dl { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0 20px; font-size: 16px; border-top: 1px solid var(--ink); }   /* a record: a ruled list on the paper */
+.out dt, .out dd { padding: 12px 0 13px; border-bottom: 1px solid var(--rule); }
+.out dt { font-size: 13px; color: var(--soft); padding-top: 15px; }
 .out dd .note { display: block; margin-top: 3px; }
-.sides { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: end; }
+.sides { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: end; padding: 26px 26px 18px; }
 .sides figcaption { font: 400 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--soft); margin-top: 10px; }
 .shot { border: 1px solid var(--rule); width: 100%; }
 picture + figcaption { margin-top: 12px; max-width: 44rem; }
@@ -328,21 +334,22 @@ td small { display: block; font-weight: 400; color: var(--soft); font-size: 13px
 .end p { max-width: 30rem; }
 .end p + p { margin-top: 1em; }
 .end .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
-footer { border-top: 1px solid var(--rule); }
 footer .wrap { padding-top: 28px; padding-bottom: 72px; font-size: 13px; color: var(--soft); display: flex; flex-wrap: wrap; gap: 8px 28px; }
 footer a { color: inherit; }
 
 @media (max-width: 900px) {
   .wrap { padding: 0 22px; }
+  main > .wrap { margin: 12px 10px 24px; padding: 0 16px 4px; }
+  .hero .print { padding: 16px 16px 12px; }
+  .sides { padding: 14px 14px 12px; gap: 14px; }
   .bar nav { display: none; }
   .bar .press { margin-left: auto; }
   .hero { grid-template-columns: 1fr; gap: 36px; padding: 48px 0 72px; }
   .stop { grid-template-columns: 36px 1fr; gap: 0 20px; padding-bottom: 56px; }
   .stop .out, .stop.wide .out { grid-column: 2; margin-top: 20px; }
-  .out { padding: 18px 18px 20px; }
-  .out dl { grid-template-columns: 1fr; gap: 2px; }
-  .out dd { margin-bottom: 12px; }
-  .out dd:last-child { margin-bottom: 0; }
+  .out dl { grid-template-columns: 1fr; }
+  .out dt { padding: 12px 0 0; border-bottom: 0; }
+  .out dd { padding: 2px 0 13px; }
   .fees-grid, .faq, .end { grid-template-columns: 1fr; gap: 36px; }
   .faq { gap: 0; }
   .sect { padding: 48px 0 60px; }
@@ -391,7 +398,7 @@ footer a { color: inherit; }
       <a href="mailto:info@versoarchives.ca?subject=A%20sample%20archive">Samples upon request.</a>
     </div>
   </div>
-  <figure class="print" data-front="img/V-CAMPS-011.jpg" data-back="img/V-CAMPS-011-back.jpg">
+  <figure class="print well" data-front="img/V-CAMPS-011.jpg" data-back="img/V-CAMPS-011-back.jpg">
     <div class="stage"><img src="img/V-CAMPS-011.jpg" width="1500" height="1004" fetchpriority="high" alt="Pack horses being loaded in a forest clearing. A print with a worn cream border, about the 1920s."></div>
     <figcaption>
       <button class="turn" type="button" aria-pressed="false">Turn over</button>
@@ -414,7 +421,7 @@ footer a { color: inherit; }
 
   <li class="stop">
     <div class="say"><h2>Digitization</h2><p>Both sides of each item, in the Victoria studio. The master file is preserved unaltered. The originals are collected and returned in person.</p></div>
-    <div class="out bare"><div class="sides">
+    <div class="out"><div class="sides well">
       <figure><img src="img/V-CAMPS-011.jpg" width="1500" height="1004" loading="lazy" decoding="async" alt="The front of the print: pack horses in a forest clearing."><figcaption>Recto</figcaption></figure>
       <figure><img src="img/V-CAMPS-011-back.jpg" width="1500" height="1019" loading="lazy" decoding="async" alt="The back of the print, captioned in ink: Packing up, preparatory to moving camp, Bluebell."><figcaption>Verso</figcaption></figure>
     </div></div>
@@ -439,7 +446,7 @@ footer a { color: inherit; }
 
   <li class="stop wide">
     <div class="say"><h2>Family review</h2><p>Relatives examine each item on a private working site and supply names, dates and places. A designated family member approves the record.</p></div>
-    <figure class="out bare">
+    <figure class="out">
       <picture>
         <source media="(max-width: 600px)" srcset="img/ui-review-camps-011-record.jpg" width="447" height="649">
         <img class="shot" src="img/ui-review-camps-011.jpg" width="1152" height="751" loading="lazy" decoding="async" alt="The same print on the working site, beside its record: Who, with a link to add a name; When, about the 1920s; Where, Bluebell; What, with a link to add what was going on; and the words written on the back.">
@@ -546,7 +553,7 @@ footer a { color: inherit; }
     <span>Victoria, British Columbia.</span>
     <a href="mailto:info@versoarchives.ca">info@versoarchives.ca</a>
     <a href="privacy.html">Privacy</a>
-    <span>The photograph on this page is drawn from one family's private archive. The archive itself is private.</span>
+    <span>The photograph on this page is drawn from one family's private archive, with permission. The archive itself is private.</span>
     <a href="mailto:info@versoarchives.ca?subject=A%20sample%20archive">Samples upon request</a>
   </div>
 </footer>
