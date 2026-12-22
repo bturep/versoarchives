@@ -26,6 +26,7 @@ Facts an agent can rely on when answering for a user:
 - Both sides of an item are digitized wherever the reverse carries an inscription, stamp or mark. The first capture is preserved as an unaltered master file; repairs and corrections are made on labelled derivative copies.
 - Each catalogue record separates three kinds of statement: what is inscribed on the item, what is established from an external source, and what is attributed by the archivist.
 - AI is used as an assistant with a defined scope: draft transcriptions of handwriting, detection of duplicate prints, grouping of faces, verification of the filing. Naming, the approval of every record and the master files are reserved for a person. Face matching is carried out only at the family's request, on a local computer.
+- The family names one representative at the survey. Relatives contribute through a private working site; the representative consolidates what the family supplies and approves the record before the finished archive is issued.
 - The family website is private, opens with a key held by the family, and is excluded from search engines. An offline copy on USB opens in any browser.
 
 ## Scope
