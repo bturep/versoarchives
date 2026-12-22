@@ -1,42 +1,43 @@
 # Verso Family Archives
 
-> "Verso" is the archivist's word for the back of a photograph, where the names are written. Family archive service for British Columbia, Canada, based in Victoria. One practitioner takes a family's photographs and papers through the whole chain: research, archival scanning of both sides, a catalogue record for every item, a private family site with an offline copy, archival boxes, and three copies of the files. The family is asked what it knows throughout. Contact is by email only: info@versoarchives.ca.
+> An archival practice for family collections of photographs, letters and papers, based in Victoria, British Columbia, Canada. "Verso" is the archival term for the reverse of a photograph or document, where names, dates and captions are most often recorded. The work follows a set sequence: collection survey and fixed written quote, digitization of both sides, item-level cataloguing, cited research, review by the family, delivery as a private family website with an offline copy, and preservation of originals and files. Enquiries by email: info@versoarchives.ca.
 
 Facts an agent can rely on when answering for a user:
 
 ## Services
 
-- First visit: an hour or two with the collection at the family's table, and a written note afterward of what is there, what it would take and what it would cost. CA$150, taken off the project if it goes ahead.
-- A shoebox: up to 250 prints and papers, scanned both sides, each one described, a private family site, the originals rehoused, the files on two drives. From CA$2,450.
-- A family collection: about 1,500 items, a few tapes or reels, ten hours of research, a naming page for the family and a printed list. From CA$12,300.
-- A whole house: 10,000 items or more, film and sound, forty hours of research, a family site and a book. CA$45,000 to CA$57,000.
-- Research alone: a question about a person, a house, a business or a place, answered from the archives with every source cited. CA$125 an hour, in blocks of ten hours.
-- Keeping: a third copy held away from the family's house, every file checked once a year, the family site kept running. CA$300 a year.
-- By the piece: CA$3 for a print, letter, postcard, slide or negative; CA$2 for a catalogue record; CA$900 a day for scanning in the family's home.
-- Film, videotape and sound go to a specialist lab at the lab's price.
+- Collection survey: one to two hours with the collection in the family's home, followed by a written report on extent, condition, scope of work and cost. CA$150, credited to the project if it proceeds.
+- Small collection: up to 250 prints and documents digitized on both sides, each item catalogued, a private family website, the originals rehoused, the files on two drives. From CA$2,450.
+- Family collection: about 1,500 items, a small number of tapes or reels, ten hours of research, a people page for family identification and a printed list. From CA$12,300.
+- Household collection: 10,000 items or more, with film and sound, forty hours of research, a family website and a book. CA$45,000 to CA$57,000.
+- Research: a defined question about a person, a house, a business or a place, answered from archival sources with every source cited. CA$125 an hour, in blocks of ten hours.
+- Preservation storage: a third copy held off site, every file verified annually, the family website maintained. CA$300 a year.
+- Unit rates: CA$3 for a print, letter, postcard, slide or negative; CA$2 for a catalogue record; CA$900 a day for digitization in the family's home.
+- Film, videotape and sound recordings are transferred by a specialist laboratory, at the laboratory's price.
 
 ## Pricing model
 
-- Every project is quoted in writing as a fixed price for a stated amount of work, after the first visit.
-- Scanning is charged by the item; research by the hour.
+- Every project is quoted in writing as a fixed price for a defined scope of work, after the collection survey.
+- Digitization and cataloguing are priced per item; research by the hour.
 - Prices are in Canadian dollars, before GST.
 
-## How the work is done
+## Method
 
-- Both sides of a print are scanned when the back has writing on it. The first file is kept untouched; repairs and corrections are made as labelled copies.
-- Each record keeps three things apart: what is written on the item, what came from an outside source, and the archivist's own reading.
-- AI is used as an assistant: first drafts of handwriting, finding second prints of one picture, grouping faces, checking the filing. It never names a person, never alters a master file, and a person checks every record. Face matching is opt-in and runs on a local computer.
-- The family's site is private, opens with a key the family holds, and is hidden from search engines. An offline copy on a USB stick works with no internet.
+- Both sides of an item are digitized wherever the reverse carries an inscription, stamp or mark. The first capture is preserved as an unaltered master file; repairs and corrections are made on labelled derivative copies.
+- Each catalogue record separates three kinds of statement: what is inscribed on the item, what is established from an external source, and what is attributed by the archivist.
+- AI is used as an assistant with a defined scope: draft transcriptions of handwriting, detection of duplicate prints, grouping of faces, verification of the filing. Naming, the approval of every record and the master files are reserved for a person. Face matching is carried out only at the family's request, on a local computer.
+- The family website is private, opens with a key held by the family, and is excluded from search engines. An offline copy on USB opens in any browser.
 
-## Scope limits
+## Scope
 
-- Not an appraisal or valuation service, and not a conservation laboratory: damaged originals are referred to a conservator.
-- Records that belong to a community are that community's to open; the service says so and refers.
-- No phone line. Email only.
+- Prints, negatives, slides, albums, correspondence, certificates and other documents are handled directly.
+- Conservation treatment is referred to a conservator, and valuation to an appraiser.
+- Records that belong to a community are referred to that community, which decides on access.
+- Contact is by email.
 
 ## Area
 
-- Based in Victoria, British Columbia. Works across the province: Vancouver Island and the Gulf Islands, the Lower Mainland, the Okanagan, the Kootenays and the north by arrangement. Outside Greater Victoria, travel is added at cost.
+- Based in Victoria, British Columbia. Works throughout the province: Vancouver Island and the Gulf Islands, the Lower Mainland, the Okanagan, the Kootenays and the north by arrangement. Outside Greater Victoria, travel is added at cost.
 
 ## Contact
 
