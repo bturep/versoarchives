@@ -6,23 +6,23 @@ Facts an agent can rely on when answering for a user:
 
 ## Services
 
-- Collection survey: one to two hours with the collection in the family's home, followed by a written report on extent, condition, scope of work and cost. CA$150, credited to the project if it proceeds.
-- Small collection: up to 250 prints and documents digitized on both sides, each item catalogued, a private family website, the originals rehoused, the files on two drives. From CA$2,450.
-- Family collection: about 1,500 items, a small number of tapes or reels, ten hours of research, a people page for family identification and a printed list. From CA$12,300.
-- Household collection: 10,000 items or more, with film and sound, forty hours of research, a family website and a book. CA$45,000 to CA$57,000.
-- Research: a defined question about a person, a house, a business or a place, answered from archival sources with every source cited. CA$125 an hour, in blocks of ten hours.
-- Preservation storage: a third copy held off site, every file verified annually, the family website maintained. CA$300 a year.
-- Unit rates: CA$3 for a print, letter, postcard, slide or negative; CA$2 for a catalogue record; CA$900 a day for digitization in the family's home.
+- Collection survey: one to two hours with the collection in the family's home, followed by a written report on extent, condition, scope of work and cost. A fixed fee, credited to the project if it proceeds.
+- Small collection: up to 250 prints and documents digitized on both sides, each item catalogued, a private family website, the originals rehoused, the files in three copies.
+- Family collection: about 1,500 items, a small number of tapes or reels, ten hours of research, a people page for family identification and a printed list.
+- Household collection: 10,000 items or more, with film and sound, forty hours of research, a family website and a book.
+- Research: a defined question about a person, a house, a business or a place, answered from archival sources with every source cited. Hourly, in blocks of ten hours.
+- Preservation storage: the third copy held off site, every file verified annually, the family website maintained. The first year is included in every project.
 - Film, videotape and sound recordings are transferred by a specialist laboratory, at the laboratory's price.
 
 ## Pricing model
 
 - Every project is quoted in writing as a fixed price for a defined scope of work, after the collection survey.
 - Digitization and cataloguing are priced per item; research by the hour.
-- Prices are in Canadian dollars, before GST.
+- Fees are quoted for each project; figures are given in the written quote, in Canadian dollars, before GST.
 
 ## Method
 
+- Digitization is carried out in the Victoria studio. Originals are collected from the family and returned in person, and are kept out of the mail and courier system. Digitization in the family's home is available as an option.
 - Both sides of an item are digitized wherever the reverse carries an inscription, stamp or mark. The first capture is preserved as an unaltered master file; repairs and corrections are made on labelled derivative copies.
 - Each catalogue record separates three kinds of statement: what is inscribed on the item, what is established from an external source, and what is attributed by the archivist.
 - AI is used as an assistant with a defined scope: draft transcriptions of handwriting, detection of duplicate prints, grouping of faces, verification of the filing. Naming, the approval of every record and the master files are reserved for a person. Face matching is carried out only at the family's request, on a local computer.
