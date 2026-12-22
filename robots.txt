@@ -1,0 +1,61 @@
+# Verso Family Archives, versoarchives.ca
+# The pages are open to search engines, assistants and answer engines; a short machine-readable summary is at /llms.txt.
+# The pictures are one family's own prints, shown with their leave. They are kept out of image search and out of training sets.
+
+User-agent: *
+Allow: /
+Disallow: /img/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /img/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /img/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /img/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /img/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /img/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /img/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /img/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /img/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /img/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /img/
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /img/
+
+User-agent: meta-externalagent
+Allow: /
+Disallow: /img/
+
+User-agent: CCBot
+Allow: /
+Disallow: /img/
+
+Sitemap: https://versoarchives.ca/sitemap.xml
