@@ -226,579 +226,338 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* The look is the Family Archive viewer's own (Family-Archive/_tools/viewer_src/shared.css):
-   cream panes, the scanner bed's colour under every print, blue-black ink, ballpoint blue for what can be pressed. */
+/* One photograph is followed through the seven stages of the work, down a single line.
+   Colours are the Family Archive viewer's own: cream paper, the scanner bed's grey-blue under what the work produced, blue-black ink, ballpoint blue for the line and for what can be pressed. */
 :root {
-  --paper: #fbfaf5;            /* cream: the panes */
-  --bed: #f0f4f6;              /* the scanner bed: prints lie on this and their scanned margin melts into it */
-  --ink: #1b2340;              /* blue-black of the old captions */
-  --soft: #636872;             /* pencil: quiet text */
-  --pen: #2647a8;              /* ballpoint: what can be pressed */
-  --crayon: #bf3327;           /* kept in the palette; no longer used on this page */
-  --rule: rgba(27, 35, 64, .15);
+  --paper: #fbfaf5;
+  --bed: #f0f4f6;
+  --ink: #1b2340;
+  --soft: #636872;
+  --pen: #2647a8;
+  --rule: rgba(27, 35, 64, .16);
   --sans: "Inter Tight", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
   --hand: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --mono: "JetBrains Mono", Consolas, monospace;
-  --pane: min(46rem, 46vw);    /* width of the cream text pane beside the bed */
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
-img { display: block; max-width: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
 a { color: var(--pen); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--pen); outline-offset: 3px; }
 h1, h2, h3, p, ol, ul, figure, dl, dd { margin: 0; }
 ol, ul { padding: 0; list-style: none; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 40px; }
 
-/* ---- top bar: the viewer's own ---- */
-.bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 28px; padding: 0 28px; height: 56px;
-       background: var(--paper); border-bottom: 1px solid var(--rule); }
+/* ---- top bar ---- */
+.bar { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.bar .wrap { display: flex; align-items: center; gap: 28px; height: 56px; }
 .mark { font: 500 13px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--ink); text-decoration: none; white-space: nowrap; }
-.bar nav { display: flex; gap: 22px; margin-left: auto; font-size: 15px; }
+.bar nav { display: flex; gap: 24px; margin-left: auto; font-size: 16px; }
 .bar nav a { color: var(--ink); text-decoration: none; }
 .bar nav a:hover { color: var(--pen); }
-.press { display: inline-block; border: 1px solid var(--ink); border-radius: 3px; padding: 7px 16px; background: none; color: var(--ink); text-decoration: none; font-size: 15px; white-space: nowrap; }
+.press { display: inline-block; border: 1px solid var(--ink); border-radius: 3px; padding: 7px 16px; background: none; color: var(--ink); text-decoration: none; font-size: 16px; white-space: nowrap; }
 .press:hover { border-color: var(--pen); color: var(--pen); }
 .press.full { background: var(--ink); color: var(--paper); }
 .press.full:hover { background: var(--pen); border-color: var(--pen); color: var(--paper); }
 
-/* ---- the two-pane row: cream text at the left, the bed at the right ---- */
-.row { display: grid; grid-template-columns: var(--pane) 1fr; border-bottom: 1px solid var(--rule); }
-.row > .text { padding: 72px 56px 80px 28px; }
-.row > .bed { background: var(--bed); padding: 72px 44px 80px; border-left: 1px solid var(--rule); min-width: 0; }
-.text > * { max-width: 34rem; }
-.text p + p { margin-top: 1em; }
-.quiet { color: var(--soft); font-size: 15px; }
-
-/* ---- type ---- */
-h1 { font: 500 clamp(38px, 4.3vw, 60px)/1.08 var(--sans); letter-spacing: -.022em; }
-h2 { font: 500 clamp(28px, 2.6vw, 36px)/1.15 var(--sans); letter-spacing: -.015em; margin-bottom: 20px; }
+/* ---- type: 13 for notes, 16 for records and tables, 17 for text, 19 for the opening paragraph ---- */
+h1 { font: 500 clamp(36px, 4.2vw, 58px)/1.06 var(--sans); letter-spacing: -.024em; }
+h2 { font: 500 32px/1.15 var(--sans); letter-spacing: -.018em; }
 h3 { font: 600 17px/1.4 var(--sans); }
-.step { display: block; font: 400 15px/1 var(--sans); color: var(--soft); margin-bottom: 14px; }
-.written { font: italic 400 20px/1.45 var(--hand); }            /* a print's own words, always in this face */
+.note { font-size: 13px; line-height: 1.5; color: var(--soft); }
+.written { font: italic 400 19px/1.4 var(--hand); }            /* a print's own words, always in this face */
 .id { font: 400 12px/1 var(--mono); letter-spacing: .08em; color: var(--soft); }
 
 /* ---- a print that can be turned over ---- */
-.print { display: flex; flex-direction: column; }
-.print .stage { position: relative; aspect-ratio: var(--ratio, 4 / 3); }
+.print .stage { position: relative; aspect-ratio: var(--ratio, 3 / 2); }
 .print .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: transform .16s ease-in; }
-.print .stage img[hidden] { display: none; }
 .print.turning .stage img { transform: scaleX(0); }
-.print figcaption { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 16px; padding-top: 12px; margin-top: 12px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--soft); }
+.print figcaption { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: 13px; color: var(--soft); }
 .turn { border: 0; background: none; padding: 0; color: var(--pen); font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
 .turn:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .print .stage img { transition: none; } html { scroll-behavior: auto; } }
 
-/* ---- hero ---- */
-.hero > .text { padding-top: 96px; display: flex; flex-direction: column; justify-content: center; }
-.hero .from { color: var(--soft); font-size: 15px; margin-bottom: 18px; }
-.hero h1 + p { margin-top: 34px; font-size: 19px; line-height: 1.5; }
-.hero .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
-.hero > .bed { display: flex; align-items: center; justify-content: center; }
-.hero .print { width: min(100%, 520px); --ratio: 1 / 1.12; }
+/* ---- opening ---- */
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding: 72px 0 104px; }
+.hero h1 + p { margin-top: 24px; font-size: 19px; max-width: 29rem; }
+.hero .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 30px; font-size: 16px; }
 
-/* ---- the record: what is known and how it is known ---- */
-.record { background: var(--paper); border: 1px solid var(--rule); padding: 26px 28px 28px; }
-.record + .record, .print + .record, .pair + .record, .record + .pair { margin-top: 28px; }
-.record dl { display: grid; grid-template-columns: 9.5rem 1fr; gap: 18px 20px; }
-.record dt { font-size: 13px; color: var(--soft); padding-top: 3px; }
-.record dd { font-size: 15px; }
-.record dd .src { display: block; margin-top: 4px; font-size: 13px; color: var(--soft); }
-.record .head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid var(--rule); font-size: 13px; color: var(--soft); }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: end; }
-.shot { border: 1px solid var(--rule); background: var(--paper); height: auto; }
-.shot + figcaption, figure > figcaption.cap { margin-top: 12px; font-size: 13px; color: var(--soft); max-width: 40rem; }
-.shot.small { max-width: 420px; margin-top: 28px; }
+/* ---- the line: seven stages, each with what it produced for this one print ---- */
+.rail { counter-reset: stage; }
+.stop { counter-increment: stage; position: relative; display: grid; grid-template-columns: 36px 19rem 1fr; gap: 0 36px; align-items: start; padding-bottom: 72px; }
+.stop::before { content: counter(stage); width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--pen); background: var(--paper); color: var(--pen); font: 500 14px/34px var(--mono); text-align: center; position: relative; z-index: 1; }
+.stop::after { content: ""; position: absolute; left: 17px; top: 36px; bottom: 0; border-left: 1px solid var(--pen); }
+.stop:last-child::after { display: none; }
+.stop h2 { font-size: 26px; letter-spacing: -.015em; margin: 3px 0 8px; }
+.stop .say p { font-size: 16px; color: var(--soft); }
+.out { background: var(--bed); border: 1px solid var(--rule); padding: 24px 26px; min-width: 0; }
+.out.bare { background: none; border: 0; padding: 0; }
+.stop.wide .out { grid-column: 2 / -1; margin-top: 26px; }
+.out dl { display: grid; grid-template-columns: 8.5rem 1fr; gap: 12px 20px; font-size: 16px; }
+.out dt { font-size: 13px; color: var(--soft); padding-top: 3px; }
+.out dd .note { display: block; margin-top: 3px; }
+.sides { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: end; }
+.sides figcaption { font: 400 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--soft); margin-top: 10px; }
+.shot { border: 1px solid var(--rule); width: 100%; }
+picture + figcaption { margin-top: 12px; max-width: 44rem; }
 
-/* ---- the family tree, joined to the archive ---- */
-.tree { font-size: 15px; }
-.tree ul { margin: 0 0 0 10px; padding: 0 0 0 22px; border-left: 1px solid var(--rule); }
-.tree li { position: relative; padding: 9px 0 0; }
-.tree ul > li::before { content: ""; position: absolute; left: -22px; top: 21px; width: 14px; border-top: 1px solid var(--rule); }
-.tree b { font-weight: 600; }
-.tree .has { color: var(--pen); margin-left: 8px; font-size: 13.5px; white-space: nowrap; }
-.tree .wed, .tree .out { color: var(--soft); font-size: 13.5px; }
-.tree .out { font-style: normal; }
-.twoup { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; margin-top: 28px; }
-.twoup figcaption { margin-top: 10px; font-size: 13px; color: var(--soft); }
-.ask { margin-top: 28px; padding: 22px 24px; border: 1px solid var(--ink); background: var(--paper); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; }
-.ask p { max-width: 30rem; font-size: 15.5px; }
-
-/* ---- lists that are sequences ---- */
-.steps { counter-reset: n; margin-top: 26px; }
-.steps li { counter-increment: n; display: grid; grid-template-columns: 2rem 1fr; padding: 12px 0; border-top: 1px solid var(--rule); font-size: 16px; }
-.steps li::before { content: counter(n); color: var(--soft); font-size: 14px; padding-top: 2px; }
-
-/* ---- AI: drafted by machine / reserved for a person (the second heading takes the pen's blue, the colour of the human hand on this page) ---- */
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-.two h3 { padding-bottom: 12px; margin-bottom: 4px; border-bottom: 1px solid var(--ink); }
-.two.never-last h3.never { color: var(--pen); border-color: var(--pen); }
-.two li { padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 15.5px; }
-.two li b { font-weight: 600; }
-.figures { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 40px; border-top: 1px solid var(--ink); }
-.figures div { padding: 16px 16px 0 0; }
-.figures b { display: block; font: 500 30px/1.1 var(--sans); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.figures span { display: block; margin-top: 6px; font-size: 13px; color: var(--soft); }
-
-/* ---- fees ---- */
-.wide { padding: 80px 28px 88px; border-bottom: 1px solid var(--rule); }
-.wide > .in { max-width: 76rem; }
-.wide .lede { max-width: 40rem; margin-bottom: 40px; }
-table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
-th { text-align: left; font-weight: 500; font-size: 13px; color: var(--soft); padding: 0 16px 10px 0; border-bottom: 1px solid var(--ink); }
-td { padding: 16px 16px 16px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+/* ---- fees, questions, the survey ---- */
+.sect { border-top: 1px solid var(--ink); padding: 64px 0 80px; }
+.sect > h2 { margin-bottom: 18px; }
+.lede { max-width: 42rem; margin-bottom: 36px; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 16px; }
+th { text-align: left; font-weight: 400; font-size: 13px; color: var(--soft); padding: 0 16px 10px 0; border-bottom: 1px solid var(--ink); }
+td { padding: 15px 16px 16px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
 td:first-child { font-weight: 600; white-space: nowrap; }
-td.fee, th.fee { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; padding-right: 0; }
-td small { display: block; font-weight: 400; color: var(--soft); font-size: 13px; margin-top: 3px; white-space: normal; }
+td.fee, th.fee { text-align: right; white-space: nowrap; padding-right: 0; }
+td small { display: block; font-weight: 400; color: var(--soft); font-size: 13px; margin-top: 3px; }
 .fees-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 56px; align-items: start; }
-.fees-grid h3 { margin-bottom: 14px; }
-.fees-grid .side table { font-size: 14.5px; }
-.fees-grid .side td { padding: 11px 12px 11px 0; }
+.fees-grid h3 { padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
+.fees-grid .side td { padding: 11px 0; }
 .fees-grid .side td:first-child { font-weight: 400; white-space: normal; }
-.note { margin-top: 22px; font-size: 13.5px; color: var(--soft); max-width: 44rem; }
-.gap { border: 1px dashed var(--soft); padding: 24px; color: var(--soft); font-size: 15px; }
-
-/* ---- British Columbia ---- */
-.places { columns: 2; column-gap: 40px; margin-top: 24px; }
-.places li { break-inside: avoid; padding: 11px 0; border-top: 1px solid var(--rule); font-size: 15.5px; }
-.places li span { display: block; color: var(--soft); font-size: 13.5px; }
-
-/* ---- questions ---- */
+.fees-grid .note { margin-top: 20px; max-width: 44rem; }
 .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
 .qa { padding: 20px 0 22px; border-top: 1px solid var(--rule); }
 .qa h3 { margin-bottom: 6px; }
-.qa p { font-size: 15.5px; max-width: 34rem; }
+.qa p { font-size: 16px; max-width: 34rem; }
+.end { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.end h2 { margin-bottom: 14px; }
+.end p { max-width: 30rem; }
+.end p + p { margin-top: 1em; }
+.end .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+footer { border-top: 1px solid var(--rule); }
+footer .wrap { padding-top: 28px; padding-bottom: 72px; font-size: 13px; color: var(--soft); display: flex; flex-wrap: wrap; gap: 8px 28px; }
+footer a { color: inherit; }
 
-/* ---- closing ---- */
-.close { background: var(--ink); color: var(--paper); padding: 96px 28px 104px; }
-.close .in { max-width: 44rem; }
-.close h2 { font: italic 400 clamp(34px, 3.6vw, 52px)/1.1 var(--hand); letter-spacing: -.005em; }
-.close p { margin-top: 22px; color: rgba(251, 250, 245, .78); max-width: 36rem; }
-.close .press { margin-top: 32px; border-color: var(--paper); color: var(--paper); }
-.close .press:hover { background: var(--paper); color: var(--ink); }
-.close .how { font-size: 15px; }
-.close .how a, footer a { color: inherit; }
-footer { padding: 28px 28px 84px; font-size: 13px; color: var(--soft); display: flex; flex-wrap: wrap; gap: 8px 28px; }
-
-@media (max-width: 980px) {
-  :root { --pane: 100%; }
+@media (max-width: 900px) {
+  .wrap { padding: 0 22px; }
   .bar nav { display: none; }
   .bar .press { margin-left: auto; }
-  .row { grid-template-columns: 1fr; }
-  .row > .text { padding: 56px 22px 40px; }
-  .row > .bed { padding: 40px 22px 56px; border-left: 0; border-top: 1px solid var(--rule); }
-  .hero > .text { padding-top: 56px; }
-  .pair, .two, .fees-grid, .twoup, .faq { grid-template-columns: 1fr; }
-  .figures { grid-template-columns: 1fr 1fr; row-gap: 12px; }
-  .places { columns: 1; }
-  .record dl { grid-template-columns: 1fr; gap: 4px; }
-  .record dd { margin-bottom: 14px; }
-  .wide { padding: 56px 22px 64px; overflow-x: auto; }
+  .hero { grid-template-columns: 1fr; gap: 36px; padding: 48px 0 72px; }
+  .stop { grid-template-columns: 36px 1fr; gap: 0 20px; padding-bottom: 56px; }
+  .stop .out, .stop.wide .out { grid-column: 2; margin-top: 20px; }
+  .out { padding: 18px 18px 20px; }
+  .out dl { grid-template-columns: 1fr; gap: 2px; }
+  .out dd { margin-bottom: 12px; }
+  .out dd:last-child { margin-bottom: 0; }
+  .fees-grid, .faq, .end { grid-template-columns: 1fr; gap: 36px; }
+  .faq { gap: 0; }
+  .sect { padding: 48px 0 60px; }
+}
+@media (max-width: 600px) {
+  /* the fees table becomes a list: service, scope, basis of fee, one under the other */
+  .scroll thead { display: none; }
+  .scroll table, .scroll tbody, .scroll tr, .scroll td { display: block; }
+  .scroll tr { padding: 14px 0 15px; border-bottom: 1px solid var(--rule); }
+  .scroll tr:first-child { border-top: 1px solid var(--ink); }
+  .scroll td { padding: 0; border: 0; }
+  .scroll td.fee { text-align: left; white-space: normal; margin-top: 4px; font-size: 13px; color: var(--soft); }
+  .scroll td.fee small { display: inline; margin: 0; }
+  .scroll td.fee small::before { content: ", "; }
 }
 @media (max-width: 520px) {
-  .bar { padding: 0 22px; }
-  .bar .press { display: none; }   /* the mark and the button do not both fit a phone; the same button is the first thing in the hero */
+  .bar .press { display: none; }   /* the mark and the button do not both fit a phone; the same button opens the page */
+  h2 { font-size: 28px; }
 }
 </style>
 </head>
 <body>
 
 <header class="bar">
-  <a class="mark" href="#top">Verso Family Archives</a>
-  <nav aria-label="Sections">
-    <a href="#work">Method</a>
-    <a href="#family">Family review</a>
-    <a href="#machine">Use of AI</a>
-    <a href="#fees">Fees</a>
-    <a href="#bc">British Columbia</a>
-    <a href="#questions">Questions</a>
-  </nav>
-  <a class="press" href="#visit">Book a collection survey</a>
+  <div class="wrap">
+    <a class="mark" href="#top">Verso Family Archives</a>
+    <nav aria-label="Sections">
+      <a href="#work">Method</a>
+      <a href="#fees">Fees</a>
+      <a href="#questions">Questions</a>
+    </nav>
+    <a class="press" href="#visit">Book a collection survey</a>
+  </div>
 </header>
 
 <main id="top">
+<div class="wrap">
 
-<!-- ============ HERO: the print, and what is written on its back ============ -->
-<section class="row hero">
-  <div class="text">
+<!-- ============ OPENING: the heading, and the one print the page follows ============ -->
+<section class="hero">
+  <div>
     <h1>Archival services for family collections</h1>
-    <p>Verso Family Archives surveys, digitizes, catalogues and researches family collections of photographs, letters and papers. Each finished archive is delivered as a private family website, with the originals rehoused and the files preserved in three copies. Based in Victoria, working throughout British Columbia.</p>
-    <p class="quiet" style="margin-top: 14px">Verso is the archival term for the reverse of a photograph or document, where names, dates and captions are most often recorded.</p>
+    <p>Verso Family Archives surveys, digitizes, catalogues, researches and preserves family collections of photographs, letters and papers. Based in Victoria, working throughout British Columbia. Below, one photograph is followed through the sequence.</p>
     <div class="acts">
       <a class="press full" href="#visit">Book a collection survey</a>
-      <a class="press" href="#work">How the work is done</a>
+      <a href="mailto:info@versoarchives.ca?subject=A%20sample%20archive">Samples upon request.</a>
     </div>
-    <p class="quiet" style="margin-top: 18px"><a href="mailto:info@versoarchives.ca?subject=A%20sample%20archive">Samples upon request.</a></p>
   </div>
-  <div class="bed">
-    <figure class="print" data-front="img/V-ISLAND-009.jpg" data-back="img/V-ISLAND-009-back.jpg">
-      <div class="stage"><img src="img/V-ISLAND-009.jpg" width="967" height="1500" fetchpriority="high" alt="A man in a deck chair leaning over a baby, beside a cabin. A small sepia print with a white border, about 1929."></div>
-      <figcaption>
-        <button class="turn" type="button" aria-pressed="false">Turn over</button>
-        <span class="id">V-ISLAND-009</span>
-        <span>Horse Island, near Juneau, about 1929. Photograph, 2.8 by 4.5 inches. Inscribed in pencil on the verso.</span>
-      </figcaption>
+  <figure class="print" data-front="img/V-CAMPS-011.jpg" data-back="img/V-CAMPS-011-back.jpg">
+    <div class="stage"><img src="img/V-CAMPS-011.jpg" width="1500" height="1004" fetchpriority="high" alt="Pack horses being loaded in a forest clearing. A print with a worn cream border, about the 1920s."></div>
+    <figcaption>
+      <button class="turn" type="button" aria-pressed="false">Turn over</button>
+      <span class="id">V-CAMPS-011</span>
+      <span>Photograph, 5.5 by 3.6 inches, from an envelope of camp prints.</span>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ============ THE SEQUENCE: seven stages, in order, each showing what it produced for this print ============ -->
+<ol class="rail" id="work">
+
+  <li class="stop">
+    <div class="say"><h2>Survey</h2><p>The collection is examined in the family's home. A written scope and a fixed quote follow.</p></div>
+    <div class="out"><dl>
+      <dt>Found</dt><dd>An envelope of 27 camp prints, several captioned in ink on the verso.</dd>
+      <dt>Proposed</dt><dd>Digitization of both sides, a catalogue record for each print, and research into the places named.</dd>
+    </dl></div>
+  </li>
+
+  <li class="stop">
+    <div class="say"><h2>Digitization</h2><p>Both sides of each item, in the Victoria studio. The master file is preserved unaltered. The originals are collected and returned in person.</p></div>
+    <div class="out bare"><div class="sides">
+      <figure><img src="img/V-CAMPS-011.jpg" width="1500" height="1004" loading="lazy" decoding="async" alt="The front of the print: pack horses in a forest clearing."><figcaption>Recto</figcaption></figure>
+      <figure><img src="img/V-CAMPS-011-back.jpg" width="1500" height="1019" loading="lazy" decoding="async" alt="The back of the print, captioned in ink: Packing up, preparatory to moving camp, Bluebell."><figcaption>Verso</figcaption></figure>
+    </div></div>
+  </li>
+
+  <li class="stop">
+    <div class="say"><h2>Cataloguing</h2><p>A record for every item. What is inscribed on the item, what is established from a source, and what is attributed are kept separate.</p></div>
+    <div class="out"><dl>
+      <dt>Inscription, verso</dt><dd><span class="written">Packing up - preparatory to moving camp - Bluebell</span></dd>
+      <dt>Description</dt><dd>Pack horses being loaded in a forest clearing.<span class="note">Drafted by machine, checked by a person.</span></dd>
+      <dt>Date</dt><dd>About the 1920s.<span class="note">Attributed. The print itself carries no date.</span></dd>
+    </dl></div>
+  </li>
+
+  <li class="stop">
+    <div class="say"><h2>Research</h2><p>Questions raised by the item are pursued in the public record. Each finding is cited to its source, and open questions are recorded as open.</p></div>
+    <div class="out"><dl>
+      <dt>Finding</dt><dd>The Bluebell is a lead, zinc and silver mine at Riondel on Kootenay Lake, worked from the 1890s to 1929. The envelope of camp prints is the Kootenays.</dd>
+      <dt>Open question</dt><dd>Who is shown. Referred to the family.</dd>
+    </dl></div>
+  </li>
+
+  <li class="stop wide">
+    <div class="say"><h2>Family review</h2><p>Relatives examine each item on a private working site and supply names, dates and places. A designated family member approves the record.</p></div>
+    <figure class="out bare">
+      <picture>
+        <source media="(max-width: 600px)" srcset="img/ui-review-camps-011-record.jpg" width="447" height="649">
+        <img class="shot" src="img/ui-review-camps-011.jpg" width="1152" height="751" loading="lazy" decoding="async" alt="The same print on the working site, beside its record: Who, with a link to add a name; When, about the 1920s; Where, Bluebell; What, with a link to add what was going on; and the words written on the back.">
+      </picture>
+      <figcaption class="note">The same print on the working site, during the family's review. Each open question is a link.</figcaption>
     </figure>
-  </div>
-</section>
+  </li>
 
-<!-- ============ THE METHOD: five parts, in order ============ -->
-<div id="work">
+  <li class="stop">
+    <div class="say"><h2>Delivery</h2><p>The finished archive is produced from the approved record and issued as a private family website.</p></div>
+    <div class="out"><dl>
+      <dt>Website</dt><dd>Opened with a key held by the family, and excluded from search engines.</dd>
+      <dt>Offline copies</dt><dd>The whole archive on USB, one for each household the family names.</dd>
+      <dt>Family tree</dt><dd>Optional. A tree exported from Ancestry is joined to the archive, so that each person links to the items they appear in.</dd>
+      <dt>Catalogue</dt><dd>A spreadsheet and a printed list.</dd>
+    </dl></div>
+  </li>
 
-<section class="row">
-  <div class="text">
-    <span class="step">1 of 5. Digitization</span>
-    <h2>Digitization of both sides, with the master file preserved</h2>
-    <p>Prints, negatives, slides, albums, letters, certificates and postcards are digitized at preservation resolution, recto and verso wherever the reverse carries an inscription, stamp or mark. The first capture of each side is the master file, and it is preserved unaltered. Straightened and corrected copies are derived from it for viewing and printing, and are labelled as derivatives.</p>
-    <p>Digitization is carried out in the Victoria studio. The originals are collected from the family and returned in person, and are kept out of the mail and courier system. Digitization in the family's home is available as an option.</p>
-    <p class="quiet">In the collection shown here, every master file was compared with its source scan after filing, and all 288 correspond exactly. Two long documents were assembled from two captures each, and the component scans are retained as part of the record.</p>
-  </div>
-  <div class="bed">
-    <figure class="print" style="--ratio: 3 / 2; max-width: 640px" data-front="img/V-PAPERS-002.jpg" data-back="img/V-PAPERS-002-back.jpg">
-      <div class="stage"><img src="img/V-PAPERS-002.jpg" width="1500" height="1019" loading="lazy" decoding="async" alt="A registered envelope from Karlskrona, Sweden, typed to an address in Juneau, Alaska, 1928."></div>
-      <figcaption>
-        <button class="turn" type="button" aria-pressed="false">Turn over</button>
-        <span class="id">V-PAPERS-002</span>
-        <span>Registered envelope, Karlskrona to Juneau, 1928. The verso carries two wax seals and three postmarks, which record the route the letter travelled. Names are covered for this page.</span>
-      </figcaption>
-    </figure>
-  </div>
-</section>
+  <li class="stop">
+    <div class="say"><h2>Preservation</h2><p>The originals are rehoused in archival enclosures. The files are held in three copies and verified annually. The first year is included.</p></div>
+    <div class="out"><dl>
+      <dt>Original</dt><dd>An archival folder, in its original order, labelled to match the catalogue.</dd>
+      <dt>Master files</dt><dd>Recto and verso, unaltered.</dd>
+      <dt>Copies</dt><dd>Three: two on drives with the family, one held off site.</dd>
+    </dl></div>
+  </li>
 
-<section class="row">
-  <div class="text">
-    <span class="step">2 of 5. Cataloguing</span>
-    <h2>Item-level cataloguing that records how each fact is known</h2>
-    <p>Every item receives a catalogue record. The record separates three kinds of statement: what is inscribed on the item, what is established from an external source, and what is attributed by the archivist. Each is labelled, so that a later reader can weigh a caption written at the time against an identification made a century afterward.</p>
-    <p>Uncertain readings are marked <span class="id">[?]</span>. Information supplied by the family is entered under the contributor's name, with the date.</p>
-    <p class="quiet">The catalogue is arranged as Canadian archives arrange their holdings, from the collection through its series to the individual item. It is delivered as a spreadsheet as well as a website, so that it remains readable independently of any one system.</p>
-  </div>
-  <div class="bed">
-    <div class="pair" style="grid-template-columns: .8fr 1.2fr; align-items: start">
-      <figure class="print" style="--ratio: 4 / 5" data-front="img/V-PAPERS-001.jpg" data-back="img/V-PAPERS-001-back.jpg">
-        <div class="stage"><img src="img/V-PAPERS-001.jpg" width="1183" height="1500" loading="lazy" decoding="async" alt="Studio portrait of a young man in a dark suit and high collar, on a card mount, about 1912."></div>
-        <figcaption><button class="turn" type="button" aria-pressed="false">Turn over</button><span class="id">V-PAPERS-001</span></figcaption>
-      </figure>
-      <div class="record" style="margin-top: 0">
-        <div class="head"><span>Studio portrait, card mount, 4.5 by 5.8 inches</span><span class="id">V-PAPERS-001</span></div>
-        <dl>
-          <dt>Inscription, verso</dt>
-          <dd><span class="written"><span style="font: 400 13px var(--sans); color: var(--soft)">[name]</span> in Boston, Mass. U.S.A. (Left Germany from University there to Argentina So. America where he worked as interpreter. Left to Boston, then across U.S. to California where he built boat before sailing up to Juneau.)</span>
-            <span class="src">Blue ballpoint: a later caption, written after about 1950, probably by a descendant.</span></dd>
-          <dt>External source</dt>
-          <dd>Born in Sweden in 1887. Competed for Sweden at the Stockholm Olympics of 1912.
-            <span class="src">An Olympic reference database; the family's own documents. His school certificate of 1908, in this collection, gives the same birth year.</span></dd>
-          <dt>Attribution</dt>
-          <dd>The pencil signature on the mount may be that of the portraitist Emile Brunel. A Boston studio under his name remains to be confirmed.</dd>
-        </dl>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="row">
-  <div class="text">
-    <span class="step">3 of 5. Research</span>
-    <h2>Research in the public record, with sources cited</h2>
-    <p>Research proceeds outward from the item: its inscription, its paper and format, a studio imprint or the stamp box of a postcard, and then the public record. Each question is defined before the search begins: who is shown, where, when, and in what circumstances.</p>
-    <p>Sources include the BC Archives, Library and Archives Canada, vital statistics, land titles, city directories, newspapers, and the regional and community archives of the province, together with the records of the places a family came from.</p>
-    <p class="quiet">Each finding is cited to its source. A search that returns no result is recorded with the sources consulted, so that the question stays open and later work begins from that point.</p>
-  </div>
-  <div class="bed">
-    <div class="pair">
-      <figure class="print" style="--ratio: 3 / 2" data-front="img/V-CAMPS-011.jpg" data-back="img/V-CAMPS-011-back.jpg">
-        <div class="stage"><img src="img/V-CAMPS-011.jpg" width="1500" height="1004" loading="lazy" decoding="async" alt="Pack horses being loaded in a forest clearing, about 1920."></div>
-        <figcaption><button class="turn" type="button" aria-pressed="false">Turn over</button><span class="id">V-CAMPS-011</span></figcaption>
-      </figure>
-      <figure class="print" style="--ratio: 3 / 2" data-front="img/V-CAMPS-023.jpg" data-back="img/V-CAMPS-023-back.jpg">
-        <div class="stage"><img src="img/V-CAMPS-023.jpg" width="1500" height="950" loading="lazy" decoding="async" alt="A very large deck of logs at a landing, forest behind, about 1920."></div>
-        <figcaption><button class="turn" type="button" aria-pressed="false">Turn over</button><span class="id">V-CAMPS-023</span></figcaption>
-      </figure>
-    </div>
-    <div class="record">
-      <dl>
-        <dt>Inscription, verso</dt>
-        <dd><span class="written">Packing up - preparatory to moving camp - Bluebell</span></dd>
-        <dt>Finding</dt>
-        <dd>The Bluebell is a lead, zinc and silver mine at Riondel on Kootenay Lake, worked from the 1890s to 1929 and again from about 1950 to 1971. The envelope of camp prints is the Kootenays.</dd>
-        <dt>Inscription, verso</dt>
-        <dd><span class="written">looking North from Camp. landing of the Brunswick Lumber Co. logs about three an[d] one half million feet</span></dd>
-        <dt>Open question</dt>
-        <dd>A Brunswick Lumber Co. in the Kootenays has yet to be located in the sources consulted. The question is recorded as open, with the searches made.</dd>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<section class="row">
-  <div class="text">
-    <span class="step">4 of 5. Presentation</span>
-    <h2>A private family website, issued in two stages</h2>
-    <p>Presentation takes place in two stages: a working site for review, followed by the finished archive.</p>
-    <p>The working site opens once the scans are catalogued. It is reached at a private address with a key held by the family, and for several weeks it is where the family reviews the record. Each item is shown with what is known so far and a field for additions. Any relative can turn a print over, enlarge it to the grain of the paper, and read the inscription.</p>
-    <p>The finished archive is produced when the contributions are in and a designated family member has approved them. The review fields are removed, the family's information is incorporated into the records, and the archive is issued in the form agreed at the survey.</p>
-    <p>Access is by the family key alone. The website is excluded from search engines, and a visitor without the key sees a single field requesting it.</p>
-    <p>The family tree forms part of the finished archive. A tree exported from Ancestry is joined to the catalogue, so that each person in the tree links to the items in which they appear, and each name on an item links to that person's place in the family.</p>
-    <p>An offline copy is supplied on a USB drive for each household the family names. It holds the whole archive as ordinary web pages and opens in any browser, independently of an internet connection, a password or any continuing service.</p>
-    <p class="quiet">The same catalogue can also be issued as a book, a set of prints or a film.</p>
-  </div>
-  <div class="bed">
-    <figure>
-      <img class="shot" src="img/ui-viewer-camps.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="The family archive viewer: thumbnails grouped by series at the left, a print of pack horses in the middle, and its record at the right with Who, When, Where, What and the words written on the back.">
-      <figcaption class="cap">The working site, during review with the family. Each open question is a link: Add a name, Add what was going on. The finished archive is produced from the answers.</figcaption>
-    </figure>
-    <div class="twoup">
-      <figure>
-        <img class="shot" src="img/ui-gate.jpg" width="678" height="341" loading="lazy" decoding="async" alt="The gate page: the words Family archive, This is a private family page, and one box for the family password.">
-        <figcaption>Online. The gate shows a single field for the family key.</figcaption>
-      </figure>
-      <figure>
-        <img class="shot" src="img/ui-usb-start.jpg" width="740" height="640" loading="lazy" decoding="async" alt="The start page of the offline copy: Who is who, Photographs, The catalogue, and a note that this copy needs no internet.">
-        <figcaption>Offline. The working copy opened from a USB drive with the network disconnected. The drives sent to each household are produced from the finished archive.</figcaption>
-      </figure>
-    </div>
-    <div class="record tree">
-      <div class="head"><span>The family tree, joined to the archive</span><span class="id">from an Ancestry export</span></div>
-      <p class="quiet" style="font-size: 13px; margin-bottom: 14px">An example from the archive pictured here. The names are changed.</p>
-      <ul style="border: 0; margin: 0; padding: 0">
-        <li style="padding-top: 0"><b>Anders Hallberg</b> <span class="wed">and</span> <b>Maria Holm</b><span class="has">letters from Karlskrona</span>
-          <ul>
-            <li><b>Ingrid</b></li>
-            <li><b>Erik</b>, 1887 to 1953<span class="has">named on 15 items</span>
-              <div class="wed">married 1927, <b>Clara Hayes</b><span class="has">her hand on 5 backs</span></div>
-              <ul>
-                <li><b>Nils</b>, born 1927<span class="has">named on 10 items</span></li>
-                <li><span class="out">Two younger children are withheld. Persons who may be living are shown only with their consent.</span></li>
-              </ul>
-            </li>
-          </ul>
-        </li>
-      </ul>
-    </div>
-    <div class="ask">
-      <p>The archive pictured on this page belongs to a real family and is private. The names in the family tree and on the people page are changed, and names are covered where they appear in a picture. Samples upon request.</p>
-      <a class="press" href="#visit">Request a sample</a>
-    </div>
-  </div>
-</section>
-
-<section class="row">
-  <div class="text">
-    <span class="step">5 of 5. Preservation</span>
-    <h2>Archival housing for the originals, and three copies of the files</h2>
-    <p>The originals are returned in archival folders and boxes, in their original order, labelled in pencil to correspond with the catalogue, together with guidance on storage conditions in the home.</p>
-    <p>The files are held in three copies on two kinds of storage: two on drives supplied to the family, and a third held off site. The first year of off-site storage is included in every project, and it continues afterward as the preservation storage service. A checksum is recorded for every file, so that a file that has degraded is detected at the annual verification and restored from a sound copy.</p>
-    <p>The USB drives sent to each household add further copies in separate locations. Flash memory has a limited life, so the drives are dated and replaced on a schedule, and they serve as access copies alongside the preservation set.</p>
-    <p class="quiet">The collection is arranged and described to archival standards, so that it can be offered to a public archive at a later date.</p>
-  </div>
-  <div class="bed">
-    <div class="record">
-      <div class="head"><span>Delivered at completion</span></div>
-      <dl>
-        <dt>The originals</dt><dd>Rehoused in their original order, each folder labelled with its series.</dd>
-        <dt>Master files</dt><dd>One unaltered file for each side of every item, on two drives belonging to the family.</dd>
-        <dt>The catalogue</dt><dd>A spreadsheet and a printed list: every item, every reading, every source.</dd>
-        <dt>The website</dt><dd>The family's private address and its key, with instructions for changing the key.</dd>
-        <dt>Offline copies</dt><dd>The whole archive as an offline site on USB, one for each household named. Each drive is verified file by file after writing, then posted.</dd>
-        <dt>The family tree</dt><dd>The Ancestry tree joined to the archive, on the website and on the offline copies.</dd>
-        <dt>The third copy</dt><dd>Held off site and verified annually. The first year is included, and the family may continue, move or close it at any time.</dd>
-        <dt>Custodian's guide</dt><dd>What each part is and how to maintain it, written for the family member who takes on the archive next.</dd>
-      </dl>
-    </div>
-    <p class="cap" style="margin-top: 14px; font-size: 13px; color: var(--soft)">This collection: 3,705 files, verified identical across its copies by checksum.</p>
-  </div>
-</section>
-
-</div>
-
-<!-- ============ WITH YOUR FAMILY ============ -->
-<section class="row" id="family">
-  <div class="text">
-    <h2>Identifications are confirmed with the family</h2>
-    <p>On four versos in this collection a child is named in pencil. Read without context, the word appeared to be "Larry", a name absent from the family. A grandson resolved it: "Turry" was the family's form of the child's Swedish second name. Compared again with the writer's other capitals, the pencil supports his reading.</p>
-    <p>Knowledge of this kind is held by the family alone. The family therefore takes part at every stage, and the record is closed only after the family has reviewed it.</p>
-    <ol class="steps">
-      <li>Survey, in the family's home: the extent of the collection, its priorities, and the form the finished archive should take.</li>
-      <li>Working site, opened once the scans are catalogued: each item with what is known so far and a field for additions.</li>
-      <li>People page, for relatives who knew those pictured. A face named once is proposed on every other print.</li>
-      <li>Questions to relatives, each sent with the picture it concerns.</li>
-      <li>Corrections and accounts are returned to a designated family member for approval before they are shown to all.</li>
-      <li>The review closes, and the finished archive is produced from the approved record.</li>
-      <li>Handover: a final session to deliver the archive and brief its next custodian.</li>
-    </ol>
-  </div>
-  <div class="bed">
-    <figure class="print" style="--ratio: 3 / 2; max-width: 520px" data-front="img/V-ISLAND-003.jpg" data-back="img/V-ISLAND-003-back.jpg" data-start="back">
-      <div class="stage"><img src="img/V-ISLAND-003-back.jpg" width="1500" height="964" loading="lazy" decoding="async" alt="The back of a small print, in pencil: Camping on Horse Island Lynn Canal. A dandy of daddy and Turry 20 months."></div>
-      <figcaption><button class="turn" type="button" aria-pressed="true">Turn over</button><span class="id">V-ISLAND-003</span><span>The verso. Third line: Turry, 20 months.</span></figcaption>
-    </figure>
-    <figure style="margin-top: 36px">
-      <img class="shot" src="img/ui-people.jpg" width="1160" height="760" loading="lazy" decoding="async" alt="The people page: three named people, each with a row of face crops taken from different prints across several decades.">
-      <figcaption class="cap">The people page. Faces are grouped by likeness on a local computer, where the images remain. The software proposes; the family decides.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- ============ WITH AI ============ -->
-<section class="wide" id="machine">
-  <div class="in">
-    <h2>How AI is used, and what is reserved for a person</h2>
-    <p class="lede">AI is used on every collection as an assistant with a defined scope. It allows one archivist to carry out work that formerly required a team: every inscription is read, and every image is compared with every other. Everything it produces is labelled as machine-generated and reviewed by a person.</p>
-    <div class="two never-last">
-      <div>
-        <h3>Drafted by machine</h3>
-        <ul>
-          <li><b>Transcription of handwriting,</b> in English and in the other languages found in family papers, with each uncertain word marked.</li>
-          <li><b>Detection of duplicate prints.</b> Every image is compared with every other, so that two prints from one negative, filed in different envelopes, are linked.</li>
-          <li><b>Detection and grouping of faces,</b> so that a person named once by the family can be proposed on other prints.</li>
-          <li><b>A plain description</b> of each image, displayed under the heading "Machine description".</li>
-          <li><b>Dating evidence from the object:</b> a stamp box, a postmark, a print format, ballpoint where pencil would be expected.</li>
-          <li><b>Verification of the filing:</b> every file against its scan, every record against its file.</li>
-        </ul>
-      </div>
-      <div>
-        <h3 class="never">Reserved for a person</h3>
-        <ul>
-          <li><b>Naming.</b> A name enters the catalogue from someone who knew the person, or from an inscription on the item.</li>
-          <li><b>The master file.</b> It remains as captured. Repair, sharpening and colour correction are made on copies and labelled as copies.</li>
-          <li><b>Approval.</b> Every reading is checked by eye against the scan, and a person signs off each record.</li>
-          <li><b>The status of a statement.</b> Machine inferences are filed as attributions, separate from what the item itself says.</li>
-          <li><b>Consent.</b> Face matching is carried out only at the family's request, on a local computer, where its measurements remain. Where a hosted model reads a page, the family is told in advance which model and on what terms, and may decline for a single item or for all.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="figures" aria-label="This collection, in numbers">
-      <div><b>219</b><span>items catalogued, 70 with an inscribed or marked verso</span></div>
-      <div><b>10</b><span>pairs found to be two prints of one picture</span></div>
-      <div><b>444</b><span>faces found in 136 prints; the family has named three people so far</span></div>
-      <div><b>15</b><span>searches of the public record: eight firm findings, four partial, three recorded as open</span></div>
-    </div>
-  </div>
-</section>
+</ol>
 
 <!-- ============ FEES ============ -->
-<section class="wide" id="fees">
-  <div class="in">
-    <h2>Fees</h2>
-    <!--FEES-START-->
-    <p class="lede">Every project is quoted in writing as a fixed price for a defined scope of work, following the collection survey. Digitization and cataloguing are priced per item, because items can be counted. Research is priced by the hour, because its extent is established as it proceeds.</p>
-    <div class="fees-grid">
-      <div>
-        <table>
-          <thead><tr><th>Service</th><th>Scope</th><th class="fee">Basis of fee</th></tr></thead>
-          <tbody>
-            <tr><td>Collection survey</td><td>One to two hours with the collection in the family's home, followed by a written report: extent, condition, scope of work and cost.</td><td class="fee">Fixed fee<small>credited to the project</small></td></tr>
-            <tr><td>Small collection</td><td>Up to 250 prints and documents. Digitized on both sides, each item catalogued, a private family website, the originals rehoused, the files in three copies.</td><td class="fee">Fixed quote</td></tr>
-            <tr><td>Family collection</td><td>About 1,500 items, a small number of tapes or reels, and ten hours of research on the people and places represented. Everything in the small collection, with a people page for family identification and a printed list.</td><td class="fee">Fixed quote</td></tr>
-            <tr><td>Household collection</td><td>10,000 items or more, with film and sound, forty hours of research, a family website and a book. Catalogued in two passes: every item is made findable, and the significant items are described in full.</td><td class="fee">Fixed quote</td></tr>
-            <tr><td>Research</td><td>A defined question about a person, a house, a business or a place, answered from archival sources with every source cited.</td><td class="fee">Hourly<small>in blocks of ten hours</small></td></tr>
-            <tr><td>Preservation storage</td><td>The third copy held off site, every file verified annually, the family website maintained, and one hour of amendments.</td><td class="fee">Annual<small>first year included</small></td></tr>
-          </tbody>
-        </table>
-        <p class="note">Quotes are in Canadian dollars, before GST. Larger projects are invoiced in three parts: at commencement, at the first presentation to the family, and at handover. Boxes, folders and drives are charged at cost.</p>
-      </div>
-      <div class="side">
-        <h3>Options, quoted with the project</h3>
-        <table>
-          <tbody>
-            <tr><td>Digitization in the family's home, by the day</td></tr>
-            <tr><td>Glass plates, and items larger than the scanner bed</td></tr>
-            <tr><td>Transcription and translation of correspondence</td></tr>
-            <tr><td>Additional offline copies on USB, verified and posted within Canada</td></tr>
-            <tr><td>An Ancestry tree joined to the archive</td></tr>
-            <tr><td>Retouching and repair, delivered as a print file alongside the unaltered master</td></tr>
-            <tr><td>Film, video and sound, transferred by a specialist laboratory at the laboratory's price</td></tr>
-          </tbody>
-        </table>
-      </div>
+<section class="sect" id="fees">
+  <h2>Fees</h2>
+  <!--FEES-START-->
+  <p class="lede">Every project is quoted in writing as a fixed price for a defined scope of work, following the collection survey. Digitization and cataloguing are priced per item, and research by the hour.</p>
+  <div class="fees-grid">
+    <div>
+      <div class="scroll"><table>
+        <thead><tr><th>Service</th><th>Scope</th><th class="fee">Basis of fee</th></tr></thead>
+        <tbody>
+          <tr><td>Collection survey</td><td>One to two hours with the collection in the family's home, followed by a written report.</td><td class="fee">Fixed fee<small>credited to the project</small></td></tr>
+          <tr><td>Small collection</td><td>Up to 250 prints and documents: digitized, catalogued, delivered as a family website and preserved.</td><td class="fee">Fixed quote</td></tr>
+          <tr><td>Family collection</td><td>About 1,500 items, a small number of tapes or reels, and ten hours of research.</td><td class="fee">Fixed quote</td></tr>
+          <tr><td>Household collection</td><td>10,000 items or more, with film and sound, forty hours of research, and a book.</td><td class="fee">Fixed quote</td></tr>
+          <tr><td>Research</td><td>A defined question about a person, a house, a business or a place.</td><td class="fee">Hourly<small>in blocks of ten hours</small></td></tr>
+          <tr><td>Preservation storage</td><td>The third copy held off site and verified annually, and the family website maintained.</td><td class="fee">Annual<small>first year included</small></td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Quotes are in Canadian dollars, before GST. Larger projects are invoiced in three parts: at commencement, at the first presentation to the family, and at handover. Boxes, folders and drives are charged at cost.</p>
     </div>
-    <!--FEES-END-->
-  </div>
-</section>
-
-<!-- ============ BRITISH COLUMBIA ============ -->
-<section class="row" id="bc">
-  <!--BC-START-->
-  <div class="text">
-    <h2>Based in Victoria, working throughout British Columbia</h2>
-    <p>Verso travels to the collection: Vancouver Island and the Gulf Islands by road and ferry, the Lower Mainland, the Okanagan, the Kootenays, and the north by arrangement. The originals are collected and returned in person. Irreplaceable material is kept out of the mail and courier system, where liability is limited to a fraction of its worth.</p>
-    <p>Research draws on the bodies that hold the records of British Columbia families.</p>
-    <ul class="places">
-      <li>BC Archives<span>Births, marriages and deaths, wills, land, photographs.</span></li>
-      <li>Library and Archives Canada<span>Census, immigration, military service files.</span></li>
-      <li>Vital Statistics and Land Titles<span>Certificates for genealogy, historical titles.</span></li>
-      <li>City and community archives<span>Victoria, Saanich, Vancouver, and the local archives of towns across the province.</span></li>
-      <li>Church, company and union records<span>Parish registers, canneries, mines, mills.</span></li>
-      <li>Newspapers and directories<span>The British Colonist, BC Historical Newspapers, city directories.</span></li>
-      <li>Places of origin<span>This collection led to Karlskrona, Boston, Palo Alto and Juneau.</span></li>
-      <li>Community-held records<span>Some records belong to a community, which decides on access. Verso identifies these and directs the family to the body responsible.</span></li>
-    </ul>
-  </div>
-  <div class="bed">
-    <figure class="print" style="--ratio: 3 / 2; max-width: 620px" data-front="img/V-CAMPS-019.jpg" data-back="img/V-CAMPS-019-back.jpg">
-      <div class="stage"><img src="img/V-CAMPS-019.jpg" width="1500" height="994" loading="lazy" decoding="async" alt="A real-photo postcard of Nelson, B.C., and its arm of Kootenay Lake, seen from above."></div>
-      <figcaption><button class="turn" type="button" aria-pressed="false">Turn over</button><span class="id">V-CAMPS-019</span><span>Nelson, B.C. The stamp box on the back dates the card stock to about 1926 or later.</span></figcaption>
-    </figure>
-    <div class="pair" style="margin-top: 36px">
-      <figure class="print" style="--ratio: 3 / 2" data-front="img/V-CAMPS-012.jpg" data-back="img/V-CAMPS-012-back.jpg">
-        <div class="stage"><img src="img/V-CAMPS-012.jpg" width="1500" height="982" loading="lazy" decoding="async" alt="A snow-covered tent camp by a creek, two men standing."></div>
-        <figcaption><button class="turn" type="button" aria-pressed="false">Turn over</button><span class="id">V-CAMPS-012</span><span class="written" style="font-size: 15px">Main Camp - Cariboo Creek. October</span></figcaption>
-      </figure>
-      <figure class="print" style="--ratio: 3 / 2" data-front="img/V-CAMPS-017.jpg" data-back="img/V-CAMPS-017-back.jpg">
-        <div class="stage"><img src="img/V-CAMPS-017.jpg" width="1500" height="1002" loading="lazy" decoding="async" alt="A string of pack horses crossing a snowfield above a rocky stream."></div>
-        <figcaption><button class="turn" type="button" aria-pressed="false">Turn over</button><span class="id">V-CAMPS-017</span><span class="written" style="font-size: 15px">Scene in July Ptarmigan Creek</span></figcaption>
-      </figure>
+    <div class="side">
+      <h3>Options, quoted with the project</h3>
+      <table>
+        <tbody>
+          <tr><td>Digitization in the family's home, by the day</td></tr>
+          <tr><td>Glass plates, and items larger than the scanner bed</td></tr>
+          <tr><td>Transcription and translation of correspondence</td></tr>
+          <tr><td>Additional offline copies on USB</td></tr>
+          <tr><td>An Ancestry tree joined to the archive</td></tr>
+          <tr><td>Retouching and repair, delivered alongside the unaltered master</td></tr>
+          <tr><td>Film, video and sound, transferred by a specialist laboratory</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
-  <!--BC-END-->
+  <!--FEES-END-->
 </section>
 
 <!-- ============ QUESTIONS: the same words as the FAQPage block in the head; change both together ============ -->
-<section class="wide" id="questions">
-  <div class="in">
-    <h2>Questions</h2>
-    <div class="faq">
-      <div class="qa"><h3>How are fees set?</h3><p>Every project is quoted in writing as a fixed price for a defined scope of work, following a collection survey. Digitization and cataloguing are priced per item, and research by the hour. The survey fee is credited to the project if it proceeds.</p></div>
-      <div class="qa"><h3>Where is the digitization done?</h3><p>In the Victoria studio. The originals are collected from the family and returned in person, and are kept out of the mail and courier system. Digitization in the family's home is available as an option.</p></div>
-      <div class="qa"><h3>Who has access to the family website?</h3><p>Those to whom the family gives the key. The website is private and excluded from search engines, and its contents become public only if the family decides so. Each household can also hold the whole archive on a USB drive that works offline.</p></div>
-      <div class="qa"><h3>How is AI used?</h3><p>As an assistant with a defined scope. It drafts transcriptions of handwriting, detects duplicate prints, groups faces and verifies the filing. Naming, the approval of every record and the master files are reserved for a person. Face matching is carried out only at the family's request, on a local computer.</p></div>
-      <div class="qa"><h3>What is delivered at the end?</h3><p>The originals in archival boxes and folders, a master file of every item, a catalogue that records what is known and how it is known, a private family website, and the files in three copies: two on drives supplied to the family and a third held off site, with the first year of preservation storage included.</p></div>
-      <div class="qa"><h3>Which formats are handled?</h3><p>Prints, slides, negatives, albums and documents are digitized by Verso. Film, videotape and sound recordings are transferred by a specialist laboratory, at the laboratory's price.</p></div>
-      <div class="qa"><h3>Which areas are served?</h3><p>All of British Columbia. Greater Victoria is the base, and elsewhere travel is added at cost.</p></div>
-    </div>
+<section class="sect" id="questions">
+  <h2>Questions</h2>
+  <div class="faq">
+    <div class="qa"><h3>How are fees set?</h3><p>Every project is quoted in writing as a fixed price for a defined scope of work, following a collection survey. Digitization and cataloguing are priced per item, and research by the hour. The survey fee is credited to the project if it proceeds.</p></div>
+    <div class="qa"><h3>Where is the digitization done?</h3><p>In the Victoria studio. The originals are collected from the family and returned in person, and are kept out of the mail and courier system. Digitization in the family's home is available as an option.</p></div>
+    <div class="qa"><h3>Who has access to the family website?</h3><p>Those to whom the family gives the key. The website is private and excluded from search engines, and its contents become public only if the family decides so. Each household can also hold the whole archive on a USB drive that works offline.</p></div>
+    <div class="qa"><h3>How is AI used?</h3><p>As an assistant with a defined scope. It drafts transcriptions of handwriting, detects duplicate prints, groups faces and verifies the filing. Naming, the approval of every record and the master files are reserved for a person. Face matching is carried out only at the family's request, on a local computer.</p></div>
+    <div class="qa"><h3>What is delivered at the end?</h3><p>The originals in archival boxes and folders, a master file of every item, a catalogue that records what is known and how it is known, a private family website, and the files in three copies: two on drives supplied to the family and a third held off site, with the first year of preservation storage included.</p></div>
+    <div class="qa"><h3>Which formats are handled?</h3><p>Prints, slides, negatives, albums and documents are digitized by Verso. Film, videotape and sound recordings are transferred by a specialist laboratory, at the laboratory's price.</p></div>
+    <div class="qa"><h3>Which areas are served?</h3><p>All of British Columbia. Greater Victoria is the base, and elsewhere travel is added at cost.</p></div>
   </div>
 </section>
 
 <!-- ============ COLLECTION SURVEY ============ -->
-<section class="close" id="visit">
-  <div class="in">
+<section class="sect end" id="visit">
+  <div>
     <h2>Begin with a collection survey</h2>
-    <p>The survey takes one to two hours with the collection in the family's home: a box of prints, an album, a trunk of letters. It is followed by a written report on the extent and condition of the collection, the scope of work and the cost.</p>
-    <a class="press" href="mailto:info@versoarchives.ca?subject=A%20collection%20survey">Book a collection survey</a>
-    <a class="press" href="mailto:info@versoarchives.ca?subject=A%20sample%20archive" style="margin-left: 10px; border-color: rgba(251, 250, 245, .45)">Request a sample archive</a>
-    <p class="how">Both open an email to <a href="mailto:info@versoarchives.ca">info@versoarchives.ca</a>. Include the location and an approximate description of the collection.</p>
+    <p>One to two hours with the collection in the family's home, followed by a written report on its extent and condition, the scope of work and the cost.</p>
+    <div class="acts">
+      <a class="press full" href="mailto:info@versoarchives.ca?subject=A%20collection%20survey">Book a collection survey</a>
+      <a class="press" href="mailto:info@versoarchives.ca?subject=A%20sample%20archive">Request a sample archive</a>
+    </div>
+  </div>
+  <div>
+    <p>Both open an email to <a href="mailto:info@versoarchives.ca">info@versoarchives.ca</a>. Include the location and an approximate description of the collection.</p>
+    <p>Verso is the archival term for the reverse of a photograph or document, where names, dates and captions are most often recorded.</p>
   </div>
 </section>
 
+</div>
 </main>
 
 <footer>
-  Verso Family Archives
-  <span>Verso: the reverse of a photograph or document. Victoria, British Columbia.</span>
-  <a href="mailto:info@versoarchives.ca">info@versoarchives.ca</a>
-  <a href="privacy.html">Privacy</a>
-  <span>The photographs on this page are drawn from one family's private archive. Names are changed or covered. The archive itself is private.</span>
-  <a href="mailto:info@versoarchives.ca?subject=A%20sample%20archive">Samples upon request</a>
+  <div class="wrap">
+    Verso Family Archives
+    <span>Victoria, British Columbia.</span>
+    <a href="mailto:info@versoarchives.ca">info@versoarchives.ca</a>
+    <a href="privacy.html">Privacy</a>
+    <span>The photograph on this page is drawn from one family's private archive. The archive itself is private.</span>
+    <a href="mailto:info@versoarchives.ca?subject=A%20sample%20archive">Samples upon request</a>
+  </div>
 </footer>
 
 <script>
 // Turn a print over: squeeze it shut, swap the side, open it again. One print, one button, one word for the action.
 document.querySelectorAll('.print').forEach(function (fig) {
   var img = fig.querySelector('img'), btn = fig.querySelector('.turn');
-  var front = { src: fig.dataset.front, alt: fig.dataset.start === 'back' ? 'The front of this print.' : img.alt };
-  var back = { src: fig.dataset.back, alt: fig.dataset.start === 'back' ? img.alt : 'The back of this print, with its writing.' };
-  var showingBack = fig.dataset.start === 'back';
+  var front = { src: fig.dataset.front, alt: img.alt };
+  var back = { src: fig.dataset.back, alt: 'The back of this print, with its writing.' };
+  var showingBack = false;
   var ready = function () { new Image().src = showingBack ? front.src : back.src; };   // fetch the other side when someone comes near the print
   ['pointerenter', 'focusin', 'touchstart'].forEach(function (e) { fig.addEventListener(e, ready, { once: true, passive: true }); });
   btn.addEventListener('click', function () {
@@ -815,7 +574,6 @@ document.querySelectorAll('.print').forEach(function (fig) {
     fig.classList.add('turning');
     setTimeout(swap, 170);
   });
-  if (showingBack) btn.textContent = 'Turn back';
 });
 </script>
 </body>
