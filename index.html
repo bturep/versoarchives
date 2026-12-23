@@ -293,27 +293,16 @@ h3 { font: 600 17px/1.4 var(--sans); }
 @media (prefers-reduced-motion: reduce) { .print .stage img { transition: none; } html { scroll-behavior: auto; } }
 
 /* ---- opening ---- */
-.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding: 72px 0 76px; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding: 72px 0 104px; }
 .hero h1 + p { margin-top: 24px; font-size: 19px; max-width: 29rem; }
 .plate { padding: 30px 30px 22px; }
 .plate figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-top: 16px; font-size: 13px; color: var(--soft); }
 .plate .written { flex-basis: 100%; font-size: 17px; color: var(--ink); }
 .hero .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 30px; font-size: 16px; }
 
-/* ---- the signpost: the line laid on its side, seven names at a glance, before it runs down the page ---- */
-.map { margin: 0 0 84px; scroll-margin-top: 84px; }
-.map ol { display: grid; grid-template-columns: repeat(7, 1fr); counter-reset: m; }
-.map li { counter-increment: m; position: relative; padding-right: 14px; }
-.map li::after { content: ""; position: absolute; left: 36px; right: 0; top: 17px; border-top: 1px solid var(--pen); }
-.map li:last-child::after { display: none; }
-.map a { display: block; color: var(--ink); text-decoration: none; font-size: 16px; line-height: 1.3; }
-.map a::before { content: counter(m); display: block; width: 36px; height: 36px; margin-bottom: 10px; border-radius: 50%; border: 1px solid var(--pen); background: var(--paper); color: var(--pen); font: 500 14px/34px var(--mono); text-align: center; position: relative; z-index: 1; }
-.map a:hover { color: var(--pen); }
-.map a:hover::before { background: var(--pen); color: var(--paper); }
-
 /* ---- the line: seven stages, each with what it produced for this one print ---- */
 .rail { counter-reset: stage; }
-.stop { counter-increment: stage; scroll-margin-top: 84px; position: relative; display: grid; grid-template-columns: 36px 19rem 1fr; gap: 0 36px; align-items: start; padding-bottom: 72px; }
+.stop { counter-increment: stage; position: relative; display: grid; grid-template-columns: 36px 19rem 1fr; gap: 0 36px; align-items: start; padding-bottom: 72px; }
 .stop::before { content: counter(stage); width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--pen); background: var(--paper); color: var(--pen); font: 500 14px/34px var(--mono); text-align: center; position: relative; z-index: 1; }
 .stop::after { content: ""; position: absolute; left: 17px; top: 36px; bottom: 0; border-left: 1px solid var(--pen); }
 .stop:last-child::after { display: none; }
@@ -371,13 +360,7 @@ footer a { color: inherit; }
   .sides { padding: 14px 14px 12px; gap: 14px; }
   .bar nav { display: none; }
   .bar .press { margin-left: auto; }
-  .hero { grid-template-columns: 1fr; gap: 36px; padding: 48px 0 48px; }
-  .map { margin-bottom: 56px; }
-  .map ol { display: flex; flex-wrap: wrap; gap: 10px 18px; }
-  .map li { padding: 0; }
-  .map li::after { display: none; }
-  .map a { display: flex; align-items: center; gap: 8px; font-size: 15px; }
-  .map a::before { width: 26px; height: 26px; margin: 0; font-size: 12px; line-height: 24px; }
+  .hero { grid-template-columns: 1fr; gap: 36px; padding: 48px 0 72px; }
   .stop { grid-template-columns: 36px 1fr; gap: 0 20px; padding-bottom: 56px; }
   .stop .out, .stop.wide .out { grid-column: 2; margin-top: 20px; }
   .out dl { grid-template-columns: 1fr; }
@@ -440,23 +423,10 @@ footer a { color: inherit; }
   </figure>
 </section>
 
-<!-- ============ THE SIGNPOST: the seven stages named in one row, each a way to its stage ============ -->
-<nav class="map" id="work" aria-label="The seven stages">
-  <ol>
-    <li><a href="#s1">Survey</a></li>
-    <li><a href="#s2">Digitization</a></li>
-    <li><a href="#s3">Cataloguing</a></li>
-    <li><a href="#s4">Research</a></li>
-    <li><a href="#s5">Family review</a></li>
-    <li><a href="#s6">Delivery</a></li>
-    <li><a href="#s7">Preservation</a></li>
-  </ol>
-</nav>
-
 <!-- ============ THE SEQUENCE: seven stages, in order, each showing what it produced for a print from the envelope ============ -->
-<ol class="rail">
+<ol class="rail" id="work">
 
-  <li class="stop" id="s1">
+  <li class="stop">
     <div class="say"><h2>Survey</h2><p>The collection is examined in the family's home. A written scope and a fixed quote follow. The family names one representative, who works with Verso throughout.</p></div>
     <div class="out">
       <div class="strip well">
@@ -473,7 +443,7 @@ footer a { color: inherit; }
     </div>
   </li>
 
-  <li class="stop" id="s2">
+  <li class="stop">
     <div class="say"><h2>Digitization</h2><p>Both sides of each item, in the Victoria studio. The master file is preserved unaltered. The originals are collected and returned in person.</p></div>
     <div class="out"><div class="sides well">
       <figure><img src="img/s/V-CAMPS-012.jpg" width="900" height="589" loading="lazy" decoding="async" alt="The front of a print: two men at a snow-covered tent camp by a creek."><figcaption>Recto</figcaption></figure>
@@ -481,7 +451,7 @@ footer a { color: inherit; }
     </div></div>
   </li>
 
-  <li class="stop" id="s3">
+  <li class="stop">
     <div class="say"><h2>Cataloguing</h2><p>A record for every item. What is inscribed on the item, what is established from a source, and what is attributed are kept separate.</p></div>
     <div class="out item">
       <figure class="print well" data-front="img/s/V-CAMPS-019.jpg" data-back="img/s/V-CAMPS-019-back.jpg">
@@ -496,7 +466,7 @@ footer a { color: inherit; }
     </div>
   </li>
 
-  <li class="stop" id="s4">
+  <li class="stop">
     <div class="say"><h2>Research</h2><p>Questions raised by the item are pursued in the public record. Each finding is cited to its source, and open questions are recorded as open.</p></div>
     <div class="out item">
       <figure class="print well" data-front="img/s/V-CAMPS-011.jpg" data-back="img/s/V-CAMPS-011-back.jpg">
@@ -511,7 +481,7 @@ footer a { color: inherit; }
     </div>
   </li>
 
-  <li class="stop wide" id="s5">
+  <li class="stop wide">
     <div class="say"><h2>Family review</h2><p>Relatives examine each item on a private working site and supply names, dates and places. The family's representative consolidates the contributions and approves the record.</p></div>
     <figure class="out">
       <picture>
@@ -522,7 +492,7 @@ footer a { color: inherit; }
     </figure>
   </li>
 
-  <li class="stop" id="s6">
+  <li class="stop">
     <div class="say"><h2>Delivery</h2><p>The finished archive is produced from the approved record and issued as a private family website.</p></div>
     <div class="out"><dl>
       <dt>Website</dt><dd>Opened with a key held by the family, and excluded from search engines.</dd>
@@ -532,7 +502,7 @@ footer a { color: inherit; }
     </dl></div>
   </li>
 
-  <li class="stop" id="s7">
+  <li class="stop">
     <div class="say"><h2>Preservation</h2><p>The originals are rehoused in archival enclosures. The files are held in three copies and verified annually. The first year is included.</p></div>
     <div class="out"><dl>
       <dt>Original</dt><dd>An archival folder, in its original order, labelled to match the catalogue.</dd>
