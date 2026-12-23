@@ -308,6 +308,7 @@ h3 { font: 600 17px/1.4 var(--sans); }
 .stop:last-child::after { display: none; }
 .stop h2 { font-size: 26px; letter-spacing: -.015em; margin: 3px 0 8px; }
 .stop .say p { font-size: 16px; color: var(--soft); }
+.stop .say p.yield { color: var(--ink); font-weight: 500; margin-bottom: 6px; }   /* what the stage produces, directly under its name: read down the names and the whole is there */
 .out { min-width: 0; }
 .stop.wide .out { grid-column: 2 / -1; margin-top: 26px; }
 .out dl { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0 20px; font-size: 16px; border-top: 1px solid var(--ink); }   /* a record: a ruled list on the paper */
@@ -408,7 +409,7 @@ footer a { color: inherit; }
 <section class="hero">
   <div>
     <h1>Archival services for family collections</h1>
-    <p>Verso Family Archives surveys, digitizes, catalogues, researches and preserves family collections of photographs, letters and papers. Based in Victoria, working throughout British Columbia. Below, one envelope of photographs is followed through the sequence.</p>
+    <p>Verso Family Archives surveys, digitizes, catalogues and researches family collections of photographs, letters and papers, reviews the record with the family, then delivers and preserves the finished archive. Based in Victoria, working throughout British Columbia. Below, one envelope of photographs is followed through the seven stages.</p>
     <div class="acts">
       <a class="press full" href="#visit">Book a collection survey</a>
       <a href="mailto:info@versoarchives.ca?subject=A%20sample%20archive">Samples upon request.</a>
@@ -427,7 +428,7 @@ footer a { color: inherit; }
 <ol class="rail" id="work">
 
   <li class="stop">
-    <div class="say"><h2>Survey</h2><p>The collection is examined in the family's home. A written scope and a fixed quote follow. The family names one representative, who works with Verso throughout.</p></div>
+    <div class="say"><h2>Survey</h2><p class="yield">A written scope and a fixed quote.</p><p>The collection is examined in the family's home. The family names one representative, who works with Verso throughout.</p></div>
     <div class="out">
       <div class="strip well">
         <img src="img/s/V-CAMPS-016.jpg" width="900" height="558" loading="lazy" decoding="async" alt="Four men on a dock with a string of fish.">
@@ -444,7 +445,7 @@ footer a { color: inherit; }
   </li>
 
   <li class="stop">
-    <div class="say"><h2>Digitization</h2><p>Both sides of each item, in the Victoria studio. The master file is preserved unaltered. The originals are collected and returned in person.</p></div>
+    <div class="say"><h2>Digitization</h2><p class="yield">A master file of both sides of every item.</p><p>Done in the Victoria studio. The master file is preserved unaltered. The originals are collected and returned in person.</p></div>
     <div class="out"><div class="sides well">
       <figure><img src="img/s/V-CAMPS-012.jpg" width="900" height="589" loading="lazy" decoding="async" alt="The front of a print: two men at a snow-covered tent camp by a creek."><figcaption>Recto</figcaption></figure>
       <figure><img src="img/s/V-CAMPS-012-back.jpg" width="900" height="595" loading="lazy" decoding="async" alt="The back of the same print, captioned in ink: Main Camp, Cariboo Creek. October."><figcaption>Verso</figcaption></figure>
@@ -452,7 +453,7 @@ footer a { color: inherit; }
   </li>
 
   <li class="stop">
-    <div class="say"><h2>Cataloguing</h2><p>A record for every item. What is inscribed on the item, what is established from a source, and what is attributed are kept separate.</p></div>
+    <div class="say"><h2>Cataloguing</h2><p class="yield">A record for every item.</p><p>What is inscribed on the item, what is established from a source, and what is attributed are kept separate.</p></div>
     <div class="out item">
       <figure class="print well" data-front="img/s/V-CAMPS-019.jpg" data-back="img/s/V-CAMPS-019-back.jpg">
         <div class="stage"><img src="img/s/V-CAMPS-019.jpg" width="900" height="597" loading="lazy" decoding="async" alt="A real-photo postcard of Nelson, B.C., and its arm of Kootenay Lake, seen from above."></div>
@@ -467,7 +468,7 @@ footer a { color: inherit; }
   </li>
 
   <li class="stop">
-    <div class="say"><h2>Research</h2><p>Questions raised by the item are pursued in the public record. Each finding is cited to its source, and open questions are recorded as open.</p></div>
+    <div class="say"><h2>Research</h2><p class="yield">Findings, each cited to its source.</p><p>Questions raised by the item are pursued in the public record. Open questions are recorded as open.</p></div>
     <div class="out item">
       <figure class="print well" data-front="img/s/V-CAMPS-011.jpg" data-back="img/s/V-CAMPS-011-back.jpg">
         <div class="stage"><img src="img/s/V-CAMPS-011.jpg" width="900" height="603" loading="lazy" decoding="async" alt="Pack horses being loaded in a forest clearing, about the 1920s."></div>
@@ -482,7 +483,7 @@ footer a { color: inherit; }
   </li>
 
   <li class="stop wide">
-    <div class="say"><h2>Family review</h2><p>Relatives examine each item on a private working site and supply names, dates and places. The family's representative consolidates the contributions and approves the record.</p></div>
+    <div class="say"><h2>Family review</h2><p class="yield">Names, dates and places from relatives.</p><p>Relatives examine each item on a private working site. The family's representative consolidates the contributions and approves the record.</p></div>
     <figure class="out">
       <picture>
         <source media="(max-width: 600px)" srcset="img/ui-review-camps-011-record.jpg" width="894" height="1298">
@@ -493,7 +494,7 @@ footer a { color: inherit; }
   </li>
 
   <li class="stop">
-    <div class="say"><h2>Delivery</h2><p>The finished archive is produced from the approved record and issued as a private family website.</p></div>
+    <div class="say"><h2>Delivery</h2><p class="yield">A private family website.</p><p>The finished archive is produced from the approved record.</p></div>
     <div class="out"><dl>
       <dt>Website</dt><dd>Opened with a key held by the family, and excluded from search engines.</dd>
       <dt>Offline copies</dt><dd>The whole archive on USB, one for each household the family names.</dd>
@@ -503,7 +504,7 @@ footer a { color: inherit; }
   </li>
 
   <li class="stop">
-    <div class="say"><h2>Preservation</h2><p>The originals are rehoused in archival enclosures. The files are held in three copies and verified annually. The first year is included.</p></div>
+    <div class="say"><h2>Preservation</h2><p class="yield">The originals rehoused, the files in three copies.</p><p>Archival enclosures for the originals. The files are verified annually. The first year is included.</p></div>
     <div class="out"><dl>
       <dt>Original</dt><dd>An archival folder, in its original order, labelled to match the catalogue.</dd>
       <dt>Master files</dt><dd>Recto and verso, unaltered.</dd>
